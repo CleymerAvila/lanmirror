@@ -4,6 +4,11 @@ obj/
 publish/
 out/
 
+# MSIX packaging artifacts (test certificate + packages are machine-local)
+build/
+src/NetMonitor.App/AppPackages/
+src/NetMonitor.App/BundleArtifacts/
+
 # Visual Studio / VS Code state
 .vs/
 *.user

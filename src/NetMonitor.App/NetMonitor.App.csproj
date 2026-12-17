@@ -7,8 +7,15 @@
     <RootNamespace>NetMonitor.App</RootNamespace>
     <AssemblyName>LANMirror</AssemblyName>
     <UseWinUI>true</UseWinUI>
-    <WindowsPackageType>None</WindowsPackageType>
+    <!-- Unpackaged by default (double-click publish\LANMirror.exe).
+         MSIX packaging builds override this: pass -p:WindowsPackageType=MSIX
+         together with -p:GenerateAppxPackageOnBuild=true. -->
+    <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
     <EnableMsixTooling>true</EnableMsixTooling>
+    <!-- MSIX packages must carry their own .NET runtime (Store machines are not
+         guaranteed to have the shared framework, and no framework dependency is
+         declared). Only affects packaging builds; normal builds stay FDD. -->
+    <SelfContained Condition="'$(WindowsPackageType)' == 'MSIX'">true</SelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
@@ -31,6 +38,13 @@
   <ItemGroup>
     <None Update="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Assets\app.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Source artwork (master logo, Store reference sheet, preview backgrounds)
+       lives in the repo but must not ship inside the MSIX package. -->
+  <ItemGroup>
+    <Content Remove="Assets\imported_assets\**" />
+    <None Remove="Assets\imported_assets\**" />
   </ItemGroup>
 
 </Project>

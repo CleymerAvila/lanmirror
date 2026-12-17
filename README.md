@@ -158,6 +158,33 @@ for permission — choose *Allow* so discovery/sniffing can see the network.)
 Windows will show a one-time SmartScreen notice for an unsigned app: choose
 *More info* → *Run anyway*.
 
+## Microsoft Store package (MSIX)
+
+`tools\make-package.ps1` builds the Store-ready packages for **x64 and ARM64**
+(self-contained .NET, Windows App SDK as a framework dependency):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\make-package.ps1 -CreateTestCert   # first run only
+```
+
+Output:
+
+- `build\msix\NetMonitor.App_1.0.0.0_x64.msix` / `..._arm64.msix` — per-arch
+  packages, signed with the local test certificate;
+- `build\bundle\NetMonitor.App_1.0.0.0_x64_arm64.msixbundle` — multi-arch
+  bundle (the upload artifact for Partner Center).
+
+The first run creates a self-signed test certificate (`CN=LANMirror Test`) in
+the current user's store; the pfx lands in `build\` (git-ignored). Partner
+Center **re-signs** uploaded packages with the Store certificate, so before
+uploading set the `Publisher` in `src\NetMonitor.App\Package.appxmanifest` to
+the Publisher ID shown in Partner Center (Account → App identity). The
+`Identity Name` (`CleymerAvila.LANMirror`) must be reserved there first.
+
+To test-install a package locally, trust the test certificate machine-wide
+once (elevated): `certutil -addstore Root <cer>`, then `Add-AppxPackage` with
+the WASDK dependency from `AppPackages\...\Dependencies\`.
+
 ## Layout
 
 - `src/NetMonitor.Core` — all logic, no UI dependencies: adapter inspection,

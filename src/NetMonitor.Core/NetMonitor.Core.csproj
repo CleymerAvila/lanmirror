@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetMonitor.Core</RootNamespace>
+    <AssemblyName>NetMonitor.Core</AssemblyName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Description>Network monitoring logic: discovery, naming, enrichment, storage. No UI dependencies.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="SharpPcap" Version="6.3.1" />
+  </ItemGroup>
+
+  <!-- IEEE MA-L (OUI) registry, gzipped. Offline vendor lookup: no third-party
+       API, no rate limits, no MAC addresses leaving the machine.
+       Refresh manually with tools\update-oui.ps1. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\oui.csv.gz" />
+  </ItemGroup>
+
+</Project>

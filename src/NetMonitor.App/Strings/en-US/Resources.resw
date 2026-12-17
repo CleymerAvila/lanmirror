@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    UI strings, English. Keys are shared with Strings/es/Resources.resw and
+    must stay in sync (enforced by ReswParityTests). XAML text uses x:Uid
+    (key = Uid.Property); C# strings are read through App.Localization.L.
+  -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- MainWindow: navigation -->
+  <data name="AppTitle.Text" xml:space="preserve"><value>LANMirror</value></data>
+  <data name="NavDashboard.Content" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="NavDevices.Content" xml:space="preserve"><value>Devices</value></data>
+  <data name="NavHistory.Content" xml:space="preserve"><value>History</value></data>
+  <data name="NavSpeed.Content" xml:space="preserve"><value>Speed test</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Settings</value></data>
+
+  <!-- Dashboard page -->
+  <data name="DashTitle.Text" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="DashSubtitle.Text" xml:space="preserve"><value>Live connection status, throughput and latency</value></data>
+  <data name="DashOnline.Title" xml:space="preserve"><value>Online</value></data>
+  <data name="DashOffline.Title" xml:space="preserve"><value>No public IP</value></data>
+  <data name="DashOffline.Message" xml:space="preserve"><value>Could not reach the IP lookup service.</value></data>
+  <data name="DashConnection.Text" xml:space="preserve"><value>CONNECTION</value></data>
+  <data name="DashNetmask.Text" xml:space="preserve"><value>Netmask</value></data>
+  <data name="DashGateway.Text" xml:space="preserve"><value>Gateway</value></data>
+  <data name="DashLink.Text" xml:space="preserve"><value>Link</value></data>
+  <data name="DashInternet.Text" xml:space="preserve"><value>INTERNET</value></data>
+  <data name="DashPublicIp.Text" xml:space="preserve"><value>PUBLIC IP</value></data>
+  <data name="DashPrimaryAdapter.Text" xml:space="preserve"><value>PRIMARY ADAPTER</value></data>
+  <data name="DashLatency.Text" xml:space="preserve"><value>LATENCY</value></data>
+  <data name="DashAvg.Text" xml:space="preserve"><value>AVG</value></data>
+  <data name="DashJitter.Text" xml:space="preserve"><value>JITTER</value></data>
+  <data name="DashLoss.Text" xml:space="preserve"><value>LOSS</value></data>
+  <data name="DashThroughput.Text" xml:space="preserve"><value>THROUGHPUT</value></data>
+  <data name="DashDown.Text" xml:space="preserve"><value>Down</value></data>
+  <data name="DashUp.Text" xml:space="preserve"><value>Up</value></data>
+  <data name="DashPeak.Text" xml:space="preserve"><value>waiting for samples...</value></data>
+  <data name="DashTotalsNote.Text" xml:space="preserve"><value>Interface totals for this PC only. Per-device bandwidth is not observable from a non-gateway host.</value></data>
+  <data name="DashTopProcesses.Text" xml:space="preserve"><value>TOP PROCESSES</value></data>
+  <data name="DashProcessesNote.Text" xml:space="preserve"><value>Windows exposes no per-process byte counters without ETW tracing, so processes are ranked by active connections.</value></data>
+  <data name="DashColProcess.Text" xml:space="preserve"><value>Process</value></data>
+  <data name="DashColConnections.Text" xml:space="preserve"><value>Connections</value></data>
+  <data name="DashColRemotes.Text" xml:space="preserve"><value>Sample remotes</value></data>
+
+  <!-- Dashboard view model -->
+  <data name="DashDetecting" xml:space="preserve"><value>Detecting...</value></data>
+  <data name="DashChecking" xml:space="preserve"><value>Checking</value></data>
+  <data name="DashCheckingDots" xml:space="preserve"><value>Checking...</value></data>
+  <data name="DashMeasuring" xml:space="preserve"><value>Measuring...</value></data>
+  <data name="DashNoAdapter" xml:space="preserve"><value>No network adapter</value></data>
+  <data name="DashNoAdapterDesc" xml:space="preserve"><value>No IPv4 adapter was detected.</value></data>
+  <data name="DashNoAdapterShort" xml:space="preserve"><value>No adapter</value></data>
+  <data name="DashConnected" xml:space="preserve"><value>Connected</value></data>
+  <data name="DashDisconnected" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="DashStatusOnline" xml:space="preserve"><value>Online</value></data>
+  <data name="DashStatusNoPublicIp" xml:space="preserve"><value>No public IP</value></data>
+  <data name="DashNoReply" xml:space="preserve"><value>no reply</value></data>
+  <data name="DashSampleFailedFmt" xml:space="preserve"><value>Sample failed: {0}</value></data>
+  <data name="DashLatencyFmt" xml:space="preserve"><value>{0} ms avg, {1} ms jitter, {2}% loss</value></data>
+  <data name="DashNone" xml:space="preserve"><value>none</value></data>
+  <data name="DashPeakWindowFmt" xml:space="preserve"><value>{0}s window, peak {1}</value></data>
+  <data name="DashStatic" xml:space="preserve"><value>Static</value></data>
+
+  <!-- Devices page -->
+  <data name="DevTitle.Text" xml:space="preserve"><value>Devices</value></data>
+  <data name="DevSubtitle.Text" xml:space="preserve"><value>Every host on the local subnet, with vendor, name and observed traffic</value></data>
+  <data name="DevRescan.Text" xml:space="preserve"><value>Rescan</value></data>
+  <data name="DevSniffToggle.OnContent" xml:space="preserve"><value>Sniffing observed traffic</value></data>
+  <data name="DevSniffToggle.OffContent" xml:space="preserve"><value>Sniff observed traffic (Npcap)</value></data>
+  <data name="DevColIp.Text" xml:space="preserve"><value>IP address</value></data>
+  <data name="DevColName.Text" xml:space="preserve"><value>Name</value></data>
+  <data name="DevColType.Text" xml:space="preserve"><value>Type</value></data>
+  <data name="DevColVendor.Text" xml:space="preserve"><value>Vendor</value></data>
+  <data name="DevColServices.Text" xml:space="preserve"><value>Services</value></data>
+  <data name="DevColSeen.Text" xml:space="preserve"><value>Seen</value></data>
+  <data name="DevColObserved.Text" xml:space="preserve"><value>Observed</value></data>
+  <data name="DevEmpty.Text" xml:space="preserve"><value>No devices yet. Press Rescan to sweep the subnet - it pings every host, then asks SSDP, LLMNR, NetBIOS and mDNS for names.</value></data>
+
+  <!-- Devices view model -->
+  <data name="DevNotScanned" xml:space="preserve"><value>Not scanned yet</value></data>
+  <data name="DevCountFmt" xml:space="preserve"><value>{0} device(s)</value></data>
+  <data name="DevSniffOff" xml:space="preserve"><value>Observed-traffic sniffing is off (needs Npcap).</value></data>
+  <data name="DevAutoScanOff" xml:space="preserve"><value>Auto-scan is off (Settings) - press Rescan.</value></data>
+  <data name="DevNoAdapter" xml:space="preserve"><value>No IPv4 adapter found.</value></data>
+  <data name="DevCaptureNo" xml:space="preserve"><value>Packet capture unavailable.</value></data>
+  <data name="DevSniffOn" xml:space="preserve"><value>Sniffing observed traffic (broadcast + traffic to/from this PC); names are also learned passively from mDNS/LLMNR/NetBIOS announcements.</value></data>
+  <data name="DevNoAdapterConnect" xml:space="preserve"><value>No IPv4 adapter found - connect to a network first.</value></data>
+  <data name="DevSubnetFmt" xml:space="preserve"><value>Subnet {0}</value></data>
+  <data name="DevScanningFmt" xml:space="preserve"><value>Scanning {0}...</value></data>
+  <data name="DevFoundFmt" xml:space="preserve"><value>Found {0} device(s) on {1}</value></data>
+  <data name="DevNoAnswerFmt" xml:space="preserve"><value>No devices answered on {0}</value></data>
+  <data name="DevCancelled" xml:space="preserve"><value>Scan cancelled.</value></data>
+  <data name="DevFailedFmt" xml:space="preserve"><value>Scan failed: {0}</value></data>
+
+  <!-- History page -->
+  <data name="HisTitle.Text" xml:space="preserve"><value>History</value></data>
+  <data name="HisSubtitle.Text" xml:space="preserve"><value>Known devices, online/offline events, observed activity and speed tests (SQLite)</value></data>
+  <data name="HisRange24.Content" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="HisRange7.Content" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="HisRange30.Content" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="HisRangeAll.Content" xml:space="preserve"><value>All time</value></data>
+  <data name="HisRefresh.Text" xml:space="preserve"><value>Refresh</value></data>
+  <data name="HisExport.Text" xml:space="preserve"><value>Export CSV...</value></data>
+  <data name="HisKnownDevices.Text" xml:space="preserve"><value>KNOWN DEVICES</value></data>
+  <data name="HisEvents.Text" xml:space="preserve"><value>EVENTS</value></data>
+  <data name="HisObserved.Text" xml:space="preserve"><value>OBSERVED ACTIVITY (SNIFFING)</value></data>
+  <data name="HisObservedNote.Text" xml:space="preserve"><value>Packets/bytes observed on the wire for each IP while sniffing was on - not total device bandwidth.</value></data>
+  <data name="HisSpeedTests.Text" xml:space="preserve"><value>RECENT SPEED TESTS</value></data>
+  <data name="HisPingNote.Text" xml:space="preserve"><value>Last column is ping in ms.</value></data>
+
+  <!-- History view model -->
+  <data name="HisTrafficFmt" xml:space="preserve"><value>{0} traffic samples - sent {1}, received {2} in range</value></data>
+  <data name="HisLoadedFmt" xml:space="preserve"><value>Loaded {0} device(s), {1} event(s).</value></data>
+  <data name="HisReadFailedFmt" xml:space="preserve"><value>Could not read history: {0}</value></data>
+  <data name="HisNothing" xml:space="preserve"><value>Nothing to export in this range.</value></data>
+  <data name="HisWroteFmt" xml:space="preserve"><value>Wrote {0} file(s): {1}</value></data>
+  <data name="HisExportFailedFmt" xml:space="preserve"><value>Export failed: {0}</value></data>
+
+  <!-- Speed test page -->
+  <data name="SpdTitle.Text" xml:space="preserve"><value>Speed test</value></data>
+  <data name="SpdSubtitle.Text" xml:space="preserve"><value>Ping, download and upload against speed.cloudflare.com</value></data>
+  <data name="SpdRun.Text" xml:space="preserve"><value>Run speed test</value></data>
+  <data name="SpdCancel.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SpdDownload.Text" xml:space="preserve"><value>DOWNLOAD</value></data>
+  <data name="SpdUpload.Text" xml:space="preserve"><value>UPLOAD</value></data>
+  <data name="SpdLatency.Text" xml:space="preserve"><value>LATENCY (1.1.1.1)</value></data>
+  <data name="SpdPing.Text" xml:space="preserve"><value>PING</value></data>
+  <data name="SpdJitter.Text" xml:space="preserve"><value>JITTER</value></data>
+  <data name="SpdLoss.Text" xml:space="preserve"><value>LOSS</value></data>
+  <data name="SpdRecent.Text" xml:space="preserve"><value>RECENT RESULTS</value></data>
+  <data name="SpdRecentNote.Text" xml:space="preserve"><value>Last column is ping in ms. Results are stored in History.</value></data>
+
+  <!-- Speed test view model -->
+  <data name="SpeedIdle" xml:space="preserve"><value>Idle. Press Run speed test.</value></data>
+  <data name="SpeedRunning" xml:space="preserve"><value>Running...</value></data>
+  <data name="SpeedMeasuring" xml:space="preserve"><value>Measuring latency...</value></data>
+  <data name="SpeedDone" xml:space="preserve"><value>Done.</value></data>
+  <data name="SpeedAllFailed" xml:space="preserve"><value>All phases failed - check the connection and try again.</value></data>
+  <data name="SpeedCancelled" xml:space="preserve"><value>Speed test cancelled.</value></data>
+  <data name="SpeedFailedFmt" xml:space="preserve"><value>Speed test failed: {0}</value></data>
+  <data name="SpeedNoReply" xml:space="preserve"><value>no reply</value></data>
+  <data name="SpeedFailLabel" xml:space="preserve"><value>failed</value></data>
+  <data name="SpeedPhaseDownload" xml:space="preserve"><value>download</value></data>
+  <data name="SpeedPhaseUpload" xml:space="preserve"><value>upload</value></data>
+
+  <!-- Settings page -->
+  <data name="SetTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SetSubtitle.Text" xml:space="preserve"><value>Scan behaviour, sniffing, history retention and data locations. Changes save immediately.</value></data>
+  <data name="SetAppearance.Text" xml:space="preserve"><value>APPEARANCE</value></data>
+  <data name="SetThemeLabel.Text" xml:space="preserve"><value>Theme</value></data>
+  <data name="SetThemeSystem.Content" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="SetThemeLight.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="SetThemeDark.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="SetThemeNote.Text" xml:space="preserve"><value>Applies instantly and is remembered for the next start.</value></data>
+  <data name="SetLanguageLabel.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="SetLanguageSystem.Content" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="SetLanguageEn.Content" xml:space="preserve"><value>English</value></data>
+  <data name="SetLanguageEs.Content" xml:space="preserve"><value>Español</value></data>
+  <data name="SetLanguageNote.Text" xml:space="preserve"><value>Changing the language restarts the app.</value></data>
+  <data name="SetScanning.Text" xml:space="preserve"><value>SCANNING</value></data>
+  <data name="SetAutoScan.Header" xml:space="preserve"><value>Scan devices automatically on open</value></data>
+  <data name="SetSniffAfter.Header" xml:space="preserve"><value>Start observed-traffic sniffing after each scan (needs Npcap)</value></data>
+  <data name="SetHistorySpeed.Text" xml:space="preserve"><value>HISTORY AND SPEED TEST</value></data>
+  <data name="SetKeepHistory.Text" xml:space="preserve"><value>Keep history for</value></data>
+  <data name="SetDays7.Content" xml:space="preserve"><value>7 days</value></data>
+  <data name="SetDays30.Content" xml:space="preserve"><value>30 days</value></data>
+  <data name="SetDays90.Content" xml:space="preserve"><value>90 days</value></data>
+  <data name="SetDays365.Content" xml:space="preserve"><value>365 days</value></data>
+  <data name="SetPruneNow.Content" xml:space="preserve"><value>Prune now</value></data>
+  <data name="SetPayload.Text" xml:space="preserve"><value>Speed test payload</value></data>
+  <data name="SetPacketCapture.Text" xml:space="preserve"><value>PACKET CAPTURE (NPCAP)</value></data>
+  <data name="SetCheckCapture.Content" xml:space="preserve"><value>Check packet capture</value></data>
+  <data name="SetSniffNote.Text" xml:space="preserve"><value>Sniffing only observes broadcast/multicast traffic plus traffic to/from this PC; it cannot measure other devices' total bandwidth on a switched network.</value></data>
+  <data name="SetData.Text" xml:space="preserve"><value>DATA</value></data>
+  <data name="SetOpenFolder.Content" xml:space="preserve"><value>Open data folder</value></data>
+
+  <!-- Settings view model -->
+  <data name="SetDatabaseLabel" xml:space="preserve"><value>Database: </value></data>
+  <data name="SetSettingsLabel" xml:space="preserve"><value>Settings: </value></data>
+  <data name="SetNpcapIdle" xml:space="preserve"><value>Not checked yet. Press Check packet capture.</value></data>
+  <data name="SetAdminElevated" xml:space="preserve"><value>Running elevated (administrator).</value></data>
+  <data name="SetAdminStandard" xml:space="preserve"><value>Running as a standard user. Discovery works without elevation; sniffing may still need Npcap's driver.</value></data>
+  <data name="SetSaved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="SetSaveFailedFmt" xml:space="preserve"><value>Could not save settings: {0}</value></data>
+  <data name="SetCaptureOkFmt" xml:space="preserve"><value>Packet capture available: {0}</value></data>
+  <data name="SetCaptureNo" xml:space="preserve"><value>Packet capture unavailable.</value></data>
+  <data name="SetOpenFailedFmt" xml:space="preserve"><value>Could not open folder: {0}</value></data>
+  <data name="SetPrunedFmt" xml:space="preserve"><value>Pruned history older than {0} day(s).</value></data>
+  <data name="SetPruneFailedFmt" xml:space="preserve"><value>Prune failed: {0}</value></data>
+  <data name="SetLangSaved" xml:space="preserve"><value>Language saved. Restart to apply.</value></data>
+
+  <!-- Language restart dialog (created in code-behind) -->
+  <data name="SetRestartTitle" xml:space="preserve"><value>Restart to apply</value></data>
+  <data name="SetRestartMessage" xml:space="preserve"><value>The language change takes effect after restarting the app.</value></data>
+  <data name="SetRestartNow" xml:space="preserve"><value>Restart</value></data>
+  <data name="SetRestartLater" xml:space="preserve"><value>Later</value></data>
+
+</root>

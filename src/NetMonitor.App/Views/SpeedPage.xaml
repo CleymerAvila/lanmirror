@@ -1,0 +1,114 @@
+﻿<Page
+    x:Class="NetMonitor.App.Views.SpeedPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Page.Resources>
+        <!-- Card/CardLabel live in App.xaml (shared, theme-aware). -->
+        <Style x:Key="BigNumber" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer Padding="24,16,24,24" HorizontalScrollMode="Disabled">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="4">
+                <Border Style="{StaticResource AccentBar}" />
+                <TextBlock x:Uid="SpdTitle" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock
+                    x:Uid="SpdSubtitle"
+                    Opacity="0.7"
+                    Style="{StaticResource BodyTextBlockStyle}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Command="{Binding RunCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE945;" FontSize="14" />
+                        <TextBlock x:Uid="SpdRun" />
+                    </StackPanel>
+                </Button>
+                <Button x:Uid="SpdCancel" Command="{Binding CancelCommand}" />
+                <ProgressRing Width="18" Height="18" IsActive="{Binding IsRunning}" VerticalAlignment="Center" />
+                <TextBlock VerticalAlignment="Center" Opacity="0.8" Text="{Binding StatusText}" />
+            </StackPanel>
+
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressValue}" Height="6" />
+            <TextBlock FontSize="12" Opacity="0.75" Text="{Binding PhaseLabel}" />
+
+            <Grid ColumnSpacing="16" RowSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="SpdDownload" Style="{StaticResource CardLabel}" />
+                        <TextBlock Style="{StaticResource BigNumber}" Text="{Binding DownLabel}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Uid="SpdUpload" Style="{StaticResource CardLabel}" />
+                        <TextBlock Style="{StaticResource BigNumber}" Text="{Binding UpLabel}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Uid="SpdLatency" Style="{StaticResource CardLabel}" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock x:Uid="SpdPing" Style="{StaticResource CardLabel}" />
+                                <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding PingLabel}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock x:Uid="SpdJitter" Style="{StaticResource CardLabel}" />
+                                <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding JitterLabel}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="2">
+                                <TextBlock x:Uid="SpdLoss" Style="{StaticResource CardLabel}" />
+                                <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding LossLabel}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel Spacing="10">
+                    <TextBlock x:Uid="SpdRecent" Style="{StaticResource CardLabel}" />
+                    <ListView Height="190" ItemsSource="{Binding Recent}" SelectionMode="None" HorizontalContentAlignment="Stretch">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="8,6" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock FontFamily="Consolas" FontSize="12" Text="{Binding TimeLabel}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding DownLabel}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding UpLabel}" />
+                                    <TextBlock Grid.Column="3" Opacity="0.8" Text="{Binding PingMs}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock x:Uid="SpdRecentNote" FontSize="11" Opacity="0.5" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

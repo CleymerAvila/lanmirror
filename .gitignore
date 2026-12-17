@@ -1,0 +1,28 @@
+# Build outputs
+bin/
+obj/
+publish/
+out/
+
+# Visual Studio / VS Code state
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# Test results
+TestResults/
+*.trx
+
+# NuGet
+*.nupkg
+packages/
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Local notes (never commit user data)
+*.db
+settings.json
+netmonitor_crash.log

@@ -1,0 +1,100 @@
+<Application
+    x:Class="NetMonitor.App.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- App palette: vibrant, theme-aware. Every page reads these keys
+                 through ThemeResource, so switching Light/Dark repaints live.
+                 A HighContrast dictionary is required too: a key missing from
+                 the active theme crashes WinUI with 0xc000027b. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- LANMirror brand: #6633BF accent, #D7BDFF light glyph,
+                         #251343 deep ink (matches the icon artwork). -->
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#6633BF" />
+                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#E4D9FF" />
+                    <SolidColorBrush x:Key="AppDownBrush" Color="#2979FF" />
+                    <SolidColorBrush x:Key="AppUpBrush" Color="#00C853" />
+                    <SolidColorBrush x:Key="AppCardStrokeBrush" Color="#DED6F5" />
+                    <SolidColorBrush x:Key="AppTitleGradientStart" Color="#6633BF" />
+                    <SolidColorBrush x:Key="AppTitleGradientEnd" Color="#D7BDFF" />
+                    <!-- Opaque pane colour: NavigationView's default pane brush is a
+                         translucent layer meant to sit on Mica; without a backdrop it
+                         composites over black and the light theme's black text becomes
+                         invisible. -->
+                    <SolidColorBrush x:Key="AppPaneBackgroundBrush" Color="#F6F5FA" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#D7BDFF" />
+                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#251343" />
+                    <SolidColorBrush x:Key="AppDownBrush" Color="#40C4FF" />
+                    <SolidColorBrush x:Key="AppUpBrush" Color="#69F0AE" />
+                    <SolidColorBrush x:Key="AppCardStrokeBrush" Color="#332B4A" />
+                    <SolidColorBrush x:Key="AppTitleGradientStart" Color="#D7BDFF" />
+                    <SolidColorBrush x:Key="AppTitleGradientEnd" Color="#6633BF" />
+                    <SolidColorBrush x:Key="AppPaneBackgroundBrush" Color="#1A1A1A" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="Highlight" />
+                    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="Highlight" />
+                    <SolidColorBrush x:Key="AppDownBrush" Color="Highlight" />
+                    <SolidColorBrush x:Key="AppUpBrush" Color="Highlight" />
+                    <SolidColorBrush x:Key="AppCardStrokeBrush" Color="ActiveBorder" />
+                    <SolidColorBrush x:Key="AppTitleGradientStart" Color="Highlight" />
+                    <SolidColorBrush x:Key="AppTitleGradientEnd" Color="Highlight" />
+                    <SolidColorBrush x:Key="AppPaneBackgroundBrush" Color="Menu" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- Shared card chrome (was duplicated per page). The stroke gives
+                 cards definition in both themes; CardBackgroundFillColorDefaultBrush
+                 is a real WASDK 2.7.2 key (CardStrokeFillColorDefaultBrush is not). -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource AppCardStrokeBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+
+            <Style x:Key="CardLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Opacity" Value="0.6" />
+                <Setter Property="CharacterSpacing" Value="60" />
+            </Style>
+
+            <Style x:Key="CardValue" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+
+            <Style x:Key="BigNumber" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+
+            <!-- Accent tick above every page title. -->
+            <Style x:Key="AccentBar" TargetType="Border">
+                <Setter Property="Width" Value="46" />
+                <Setter Property="Height" Value="4" />
+                <Setter Property="CornerRadius" Value="2" />
+                <Setter Property="Margin" Value="0,0,0,8" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Background" Value="{ThemeResource AppAccentBrush}" />
+            </Style>
+
+            <!-- Accent-filled pill for badges/highlights. -->
+            <Style x:Key="AccentPill" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource AppAccentSoftBrush}" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="Padding" Value="10,4" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

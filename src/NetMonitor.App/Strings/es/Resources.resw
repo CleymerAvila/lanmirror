@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Cadenas de la interfaz en español (neutro para Latinoamérica). Las
+    claves deben coincidir exactamente con Strings/en-US/Resources.resw
+    (lo valida ReswParityTests). Términos técnicos (SSDP, mDNS, Npcap,
+    PING, IP, MAC...) se mantienen en inglés a propósito.
+  -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- MainWindow: navegación -->
+  <data name="AppTitle.Text" xml:space="preserve"><value>LANMirror</value></data>
+  <data name="NavDashboard.Content" xml:space="preserve"><value>Resumen</value></data>
+  <data name="NavDevices.Content" xml:space="preserve"><value>Dispositivos</value></data>
+  <data name="NavHistory.Content" xml:space="preserve"><value>Historial</value></data>
+  <data name="NavSpeed.Content" xml:space="preserve"><value>Prueba de velocidad</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Configuración</value></data>
+
+  <!-- Página Resumen -->
+  <data name="DashTitle.Text" xml:space="preserve"><value>Resumen</value></data>
+  <data name="DashSubtitle.Text" xml:space="preserve"><value>Estado de conexión en vivo, tráfico y latencia</value></data>
+  <data name="DashOnline.Title" xml:space="preserve"><value>En línea</value></data>
+  <data name="DashOffline.Title" xml:space="preserve"><value>Sin IP pública</value></data>
+  <data name="DashOffline.Message" xml:space="preserve"><value>No se pudo contactar el servicio de consulta de IP.</value></data>
+  <data name="DashConnection.Text" xml:space="preserve"><value>CONEXIÓN</value></data>
+  <data name="DashNetmask.Text" xml:space="preserve"><value>Máscara de red</value></data>
+  <data name="DashGateway.Text" xml:space="preserve"><value>Puerta de enlace</value></data>
+  <data name="DashLink.Text" xml:space="preserve"><value>Enlace</value></data>
+  <data name="DashInternet.Text" xml:space="preserve"><value>INTERNET</value></data>
+  <data name="DashPublicIp.Text" xml:space="preserve"><value>IP PÚBLICA</value></data>
+  <data name="DashPrimaryAdapter.Text" xml:space="preserve"><value>ADAPTADOR PRINCIPAL</value></data>
+  <data name="DashLatency.Text" xml:space="preserve"><value>LATENCIA</value></data>
+  <data name="DashAvg.Text" xml:space="preserve"><value>PROM</value></data>
+  <data name="DashJitter.Text" xml:space="preserve"><value>JITTER</value></data>
+  <data name="DashLoss.Text" xml:space="preserve"><value>PÉRDIDA</value></data>
+  <data name="DashThroughput.Text" xml:space="preserve"><value>TRÁFICO</value></data>
+  <data name="DashDown.Text" xml:space="preserve"><value>Descarga</value></data>
+  <data name="DashUp.Text" xml:space="preserve"><value>Subida</value></data>
+  <data name="DashPeak.Text" xml:space="preserve"><value>esperando muestras...</value></data>
+  <data name="DashTotalsNote.Text" xml:space="preserve"><value>Totales de la interfaz de este PC únicamente. El ancho de banda por dispositivo no se puede observar desde un host que no sea la puerta de enlace.</value></data>
+  <data name="DashTopProcesses.Text" xml:space="preserve"><value>PROCESOS PRINCIPALES</value></data>
+  <data name="DashProcessesNote.Text" xml:space="preserve"><value>Windows no expone contadores de bytes por proceso sin trazado ETW, por lo que los procesos se ordenan por conexiones activas.</value></data>
+  <data name="DashColProcess.Text" xml:space="preserve"><value>Proceso</value></data>
+  <data name="DashColConnections.Text" xml:space="preserve"><value>Conexiones</value></data>
+  <data name="DashColRemotes.Text" xml:space="preserve"><value>Remotos de muestra</value></data>
+
+  <!-- ViewModel del Resumen -->
+  <data name="DashDetecting" xml:space="preserve"><value>Detectando...</value></data>
+  <data name="DashChecking" xml:space="preserve"><value>Comprobando</value></data>
+  <data name="DashCheckingDots" xml:space="preserve"><value>Comprobando...</value></data>
+  <data name="DashMeasuring" xml:space="preserve"><value>Midiendo...</value></data>
+  <data name="DashNoAdapter" xml:space="preserve"><value>Sin adaptador de red</value></data>
+  <data name="DashNoAdapterDesc" xml:space="preserve"><value>No se detectó ningún adaptador IPv4.</value></data>
+  <data name="DashNoAdapterShort" xml:space="preserve"><value>Sin adaptador</value></data>
+  <data name="DashConnected" xml:space="preserve"><value>Conectado</value></data>
+  <data name="DashDisconnected" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="DashStatusOnline" xml:space="preserve"><value>En línea</value></data>
+  <data name="DashStatusNoPublicIp" xml:space="preserve"><value>Sin IP pública</value></data>
+  <data name="DashNoReply" xml:space="preserve"><value>sin respuesta</value></data>
+  <data name="DashSampleFailedFmt" xml:space="preserve"><value>La muestra falló: {0}</value></data>
+  <data name="DashLatencyFmt" xml:space="preserve"><value>{0} ms prom, {1} ms jitter, {2}% pérdida</value></data>
+  <data name="DashNone" xml:space="preserve"><value>ninguno</value></data>
+  <data name="DashPeakWindowFmt" xml:space="preserve"><value>Ventana de {0} s, pico {1}</value></data>
+  <data name="DashStatic" xml:space="preserve"><value>Estático</value></data>
+
+  <!-- Página Dispositivos -->
+  <data name="DevTitle.Text" xml:space="preserve"><value>Dispositivos</value></data>
+  <data name="DevSubtitle.Text" xml:space="preserve"><value>Todos los host de la subred local, con fabricante, nombre y tráfico observado</value></data>
+  <data name="DevRescan.Text" xml:space="preserve"><value>Reescanear</value></data>
+  <data name="DevSniffToggle.OnContent" xml:space="preserve"><value>Capturando tráfico observado</value></data>
+  <data name="DevSniffToggle.OffContent" xml:space="preserve"><value>Capturar tráfico observado (Npcap)</value></data>
+  <data name="DevColIp.Text" xml:space="preserve"><value>Dirección IP</value></data>
+  <data name="DevColName.Text" xml:space="preserve"><value>Nombre</value></data>
+  <data name="DevColType.Text" xml:space="preserve"><value>Tipo</value></data>
+  <data name="DevColVendor.Text" xml:space="preserve"><value>Fabricante</value></data>
+  <data name="DevColServices.Text" xml:space="preserve"><value>Servicios</value></data>
+  <data name="DevColSeen.Text" xml:space="preserve"><value>Visto</value></data>
+  <data name="DevColObserved.Text" xml:space="preserve"><value>Observado</value></data>
+  <data name="DevEmpty.Text" xml:space="preserve"><value>Aún no hay dispositivos. Pulsa Reescanear para barrer la subred: hace ping a cada host y luego consulta SSDP, LLMNR, NetBIOS y mDNS por nombres.</value></data>
+
+  <!-- ViewModel de Dispositivos -->
+  <data name="DevNotScanned" xml:space="preserve"><value>Aún sin escanear</value></data>
+  <data name="DevCountFmt" xml:space="preserve"><value>{0} dispositivo(s)</value></data>
+  <data name="DevSniffOff" xml:space="preserve"><value>La captura de tráfico observado está desactivada (requiere Npcap).</value></data>
+  <data name="DevAutoScanOff" xml:space="preserve"><value>El escaneo automático está desactivado (Configuración): pulsa Reescanear.</value></data>
+  <data name="DevNoAdapter" xml:space="preserve"><value>No se encontró ningún adaptador IPv4.</value></data>
+  <data name="DevCaptureNo" xml:space="preserve"><value>Captura de paquetes no disponible.</value></data>
+  <data name="DevSniffOn" xml:space="preserve"><value>Capturando tráfico observado (difusión y tráfico de/hacia este PC); los nombres también se aprenden pasivamente de los anuncios mDNS/LLMNR/NetBIOS.</value></data>
+  <data name="DevNoAdapterConnect" xml:space="preserve"><value>No se encontró ningún adaptador IPv4; conéctate a una red primero.</value></data>
+  <data name="DevSubnetFmt" xml:space="preserve"><value>Subred {0}</value></data>
+  <data name="DevScanningFmt" xml:space="preserve"><value>Escaneando {0}...</value></data>
+  <data name="DevFoundFmt" xml:space="preserve"><value>Se encontraron {0} dispositivo(s) en {1}</value></data>
+  <data name="DevNoAnswerFmt" xml:space="preserve"><value>Ningún dispositivo respondió en {0}</value></data>
+  <data name="DevCancelled" xml:space="preserve"><value>Escaneo cancelado.</value></data>
+  <data name="DevFailedFmt" xml:space="preserve"><value>El escaneo falló: {0}</value></data>
+
+  <!-- Página Historial -->
+  <data name="HisTitle.Text" xml:space="preserve"><value>Historial</value></data>
+  <data name="HisSubtitle.Text" xml:space="preserve"><value>Dispositivos conocidos, eventos en línea/fuera de línea, actividad observada y pruebas de velocidad (SQLite)</value></data>
+  <data name="HisRange24.Content" xml:space="preserve"><value>Últimas 24 horas</value></data>
+  <data name="HisRange7.Content" xml:space="preserve"><value>Últimos 7 días</value></data>
+  <data name="HisRange30.Content" xml:space="preserve"><value>Últimos 30 días</value></data>
+  <data name="HisRangeAll.Content" xml:space="preserve"><value>Todo el tiempo</value></data>
+  <data name="HisRefresh.Text" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="HisExport.Text" xml:space="preserve"><value>Exportar CSV...</value></data>
+  <data name="HisKnownDevices.Text" xml:space="preserve"><value>DISPOSITIVOS CONOCIDOS</value></data>
+  <data name="HisEvents.Text" xml:space="preserve"><value>EVENTOS</value></data>
+  <data name="HisObserved.Text" xml:space="preserve"><value>ACTIVIDAD OBSERVADA (CAPTURA)</value></data>
+  <data name="HisObservedNote.Text" xml:space="preserve"><value>Paquetes/bytes observados en el cable para cada IP mientras la captura estaba activa; no es el ancho de banda total del dispositivo.</value></data>
+  <data name="HisSpeedTests.Text" xml:space="preserve"><value>PRUEBAS DE VELOCIDAD RECIENTES</value></data>
+  <data name="HisPingNote.Text" xml:space="preserve"><value>La última columna es el ping en ms.</value></data>
+
+  <!-- ViewModel del Historial -->
+  <data name="HisTrafficFmt" xml:space="preserve"><value>{0} muestras de tráfico: enviados {1}, recibidos {2} en el rango</value></data>
+  <data name="HisLoadedFmt" xml:space="preserve"><value>Cargados {0} dispositivo(s), {1} evento(s).</value></data>
+  <data name="HisReadFailedFmt" xml:space="preserve"><value>No se pudo leer el historial: {0}</value></data>
+  <data name="HisNothing" xml:space="preserve"><value>Nada que exportar en este rango.</value></data>
+  <data name="HisWroteFmt" xml:space="preserve"><value>Se escribieron {0} archivo(s): {1}</value></data>
+  <data name="HisExportFailedFmt" xml:space="preserve"><value>La exportación falló: {0}</value></data>
+
+  <!-- Página Prueba de velocidad -->
+  <data name="SpdTitle.Text" xml:space="preserve"><value>Prueba de velocidad</value></data>
+  <data name="SpdSubtitle.Text" xml:space="preserve"><value>Ping, descarga y subida contra speed.cloudflare.com</value></data>
+  <data name="SpdRun.Text" xml:space="preserve"><value>Iniciar prueba</value></data>
+  <data name="SpdCancel.Content" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SpdDownload.Text" xml:space="preserve"><value>DESCARGA</value></data>
+  <data name="SpdUpload.Text" xml:space="preserve"><value>SUBIDA</value></data>
+  <data name="SpdLatency.Text" xml:space="preserve"><value>LATENCIA (1.1.1.1)</value></data>
+  <data name="SpdPing.Text" xml:space="preserve"><value>PING</value></data>
+  <data name="SpdJitter.Text" xml:space="preserve"><value>JITTER</value></data>
+  <data name="SpdLoss.Text" xml:space="preserve"><value>PÉRDIDA</value></data>
+  <data name="SpdRecent.Text" xml:space="preserve"><value>RESULTADOS RECIENTES</value></data>
+  <data name="SpdRecentNote.Text" xml:space="preserve"><value>La última columna es el ping en ms. Los resultados se guardan en Historial.</value></data>
+
+  <!-- ViewModel de la prueba de velocidad -->
+  <data name="SpeedIdle" xml:space="preserve"><value>Inactivo. Pulsa Iniciar prueba.</value></data>
+  <data name="SpeedRunning" xml:space="preserve"><value>En curso...</value></data>
+  <data name="SpeedMeasuring" xml:space="preserve"><value>Midiendo latencia...</value></data>
+  <data name="SpeedDone" xml:space="preserve"><value>Listo.</value></data>
+  <data name="SpeedAllFailed" xml:space="preserve"><value>Todas las fases fallaron; revisa la conexión e inténtalo de nuevo.</value></data>
+  <data name="SpeedCancelled" xml:space="preserve"><value>Prueba de velocidad cancelada.</value></data>
+  <data name="SpeedFailedFmt" xml:space="preserve"><value>La prueba de velocidad falló: {0}</value></data>
+  <data name="SpeedNoReply" xml:space="preserve"><value>sin respuesta</value></data>
+  <data name="SpeedFailLabel" xml:space="preserve"><value>falló</value></data>
+  <data name="SpeedPhaseDownload" xml:space="preserve"><value>descarga</value></data>
+  <data name="SpeedPhaseUpload" xml:space="preserve"><value>subida</value></data>
+
+  <!-- Página Configuración -->
+  <data name="SetTitle.Text" xml:space="preserve"><value>Configuración</value></data>
+  <data name="SetSubtitle.Text" xml:space="preserve"><value>Comportamiento del escaneo, captura, retención del historial y ubicación de los datos. Los cambios se guardan al instante.</value></data>
+  <data name="SetAppearance.Text" xml:space="preserve"><value>APARIENCIA</value></data>
+  <data name="SetThemeLabel.Text" xml:space="preserve"><value>Tema</value></data>
+  <data name="SetThemeSystem.Content" xml:space="preserve"><value>Seguir al sistema</value></data>
+  <data name="SetThemeLight.Content" xml:space="preserve"><value>Claro</value></data>
+  <data name="SetThemeDark.Content" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="SetThemeNote.Text" xml:space="preserve"><value>Se aplica al instante y se recuerda en el próximo inicio.</value></data>
+  <data name="SetLanguageLabel.Text" xml:space="preserve"><value>Idioma</value></data>
+  <data name="SetLanguageSystem.Content" xml:space="preserve"><value>Seguir al sistema</value></data>
+  <data name="SetLanguageEn.Content" xml:space="preserve"><value>English</value></data>
+  <data name="SetLanguageEs.Content" xml:space="preserve"><value>Español</value></data>
+  <data name="SetLanguageNote.Text" xml:space="preserve"><value>Cambiar el idioma reinicia la aplicación.</value></data>
+  <data name="SetScanning.Text" xml:space="preserve"><value>ESCANEO</value></data>
+  <data name="SetAutoScan.Header" xml:space="preserve"><value>Escanear dispositivos automáticamente al abrir</value></data>
+  <data name="SetSniffAfter.Header" xml:space="preserve"><value>Iniciar la captura de tráfico observado tras cada escaneo (requiere Npcap)</value></data>
+  <data name="SetHistorySpeed.Text" xml:space="preserve"><value>HISTORIAL Y PRUEBA DE VELOCIDAD</value></data>
+  <data name="SetKeepHistory.Text" xml:space="preserve"><value>Conservar historial durante</value></data>
+  <data name="SetDays7.Content" xml:space="preserve"><value>7 días</value></data>
+  <data name="SetDays30.Content" xml:space="preserve"><value>30 días</value></data>
+  <data name="SetDays90.Content" xml:space="preserve"><value>90 días</value></data>
+  <data name="SetDays365.Content" xml:space="preserve"><value>365 días</value></data>
+  <data name="SetPruneNow.Content" xml:space="preserve"><value>Limpiar ahora</value></data>
+  <data name="SetPayload.Text" xml:space="preserve"><value>Tamaño de la prueba</value></data>
+  <data name="SetPacketCapture.Text" xml:space="preserve"><value>CAPTURA DE PAQUETES (NPCAP)</value></data>
+  <data name="SetCheckCapture.Content" xml:space="preserve"><value>Comprobar captura</value></data>
+  <data name="SetSniffNote.Text" xml:space="preserve"><value>La captura solo observa tráfico de difusión/multidifusión y el tráfico de/hacia este PC; no puede medir el ancho de banda total de otros dispositivos en una red conmutada.</value></data>
+  <data name="SetData.Text" xml:space="preserve"><value>DATOS</value></data>
+  <data name="SetOpenFolder.Content" xml:space="preserve"><value>Abrir carpeta de datos</value></data>
+
+  <!-- ViewModel de Configuración -->
+  <data name="SetDatabaseLabel" xml:space="preserve"><value>Base de datos: </value></data>
+  <data name="SetSettingsLabel" xml:space="preserve"><value>Configuración: </value></data>
+  <data name="SetNpcapIdle" xml:space="preserve"><value>Sin comprobar. Pulsa Comprobar captura.</value></data>
+  <data name="SetAdminElevated" xml:space="preserve"><value>Ejecutándose elevado (administrador).</value></data>
+  <data name="SetAdminStandard" xml:space="preserve"><value>Ejecutándose como usuario estándar. El descubrimiento funciona sin elevación; la captura puede requerir el controlador de Npcap.</value></data>
+  <data name="SetSaved" xml:space="preserve"><value>Guardado.</value></data>
+  <data name="SetSaveFailedFmt" xml:space="preserve"><value>No se pudo guardar la configuración: {0}</value></data>
+  <data name="SetCaptureOkFmt" xml:space="preserve"><value>Captura de paquetes disponible: {0}</value></data>
+  <data name="SetCaptureNo" xml:space="preserve"><value>Captura de paquetes no disponible.</value></data>
+  <data name="SetOpenFailedFmt" xml:space="preserve"><value>No se pudo abrir la carpeta: {0}</value></data>
+  <data name="SetPrunedFmt" xml:space="preserve"><value>Se eliminó el historial anterior a {0} día(s).</value></data>
+  <data name="SetPruneFailedFmt" xml:space="preserve"><value>La limpieza falló: {0}</value></data>
+  <data name="SetLangSaved" xml:space="preserve"><value>Idioma guardado. Reinicia para aplicar.</value></data>
+
+  <!-- Diálogo de reinicio (se crea desde C#) -->
+  <data name="SetRestartTitle" xml:space="preserve"><value>Reiniciar para aplicar</value></data>
+  <data name="SetRestartMessage" xml:space="preserve"><value>El cambio de idioma se aplica después de reiniciar la aplicación.</value></data>
+  <data name="SetRestartNow" xml:space="preserve"><value>Reiniciar</value></data>
+  <data name="SetRestartLater" xml:space="preserve"><value>Después</value></data>
+
+</root>

@@ -1,4 +1,5 @@
 using System.Net.NetworkInformation;
+using NetMonitor.Core.Demo;
 
 namespace NetMonitor.Core.Connectivity;
 
@@ -40,6 +41,12 @@ public static class PingProbe
         if (string.IsNullOrWhiteSpace(host))
         {
             return PingStats.Empty(host ?? string.Empty);
+        }
+
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: canned latency, no packets are sent.
+            return DemoData.Ping(host, count);
         }
 
         var rtts = new List<double>(count);

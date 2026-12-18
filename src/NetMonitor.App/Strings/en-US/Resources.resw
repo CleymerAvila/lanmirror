@@ -188,6 +188,7 @@
 
   <!-- Settings view model -->
   <data name="SetDatabaseLabel" xml:space="preserve"><value>Database: </value></data>
+  <data name="DbDemoPath" xml:space="preserve"><value>demo (in-memory database)</value></data>
   <data name="SetSettingsLabel" xml:space="preserve"><value>Settings: </value></data>
   <data name="SetNpcapIdle" xml:space="preserve"><value>Not checked yet. Press Check packet capture.</value></data>
   <data name="SetAdminElevated" xml:space="preserve"><value>Running elevated (administrator).</value></data>

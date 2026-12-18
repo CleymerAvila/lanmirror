@@ -1,5 +1,6 @@
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
+using NetMonitor.Core.Demo;
 
 namespace NetMonitor.Core.Net;
 
@@ -93,6 +94,12 @@ public static class AdapterInspector
     /// <summary>All IPv4-capable adapters, primary first.</summary>
     public static IReadOnlyList<AdapterInfo> GetAll()
     {
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: never enumerate the machine's real adapters.
+            return DemoData.Adapters();
+        }
+
         var bestIndex = GetPrimaryIfIndex();
 
         var result = new List<AdapterInfo>();

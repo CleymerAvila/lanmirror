@@ -189,6 +189,7 @@
 
   <!-- ViewModel de Configuración -->
   <data name="SetDatabaseLabel" xml:space="preserve"><value>Base de datos: </value></data>
+  <data name="DbDemoPath" xml:space="preserve"><value>demo (base de datos en memoria)</value></data>
   <data name="SetSettingsLabel" xml:space="preserve"><value>Configuración: </value></data>
   <data name="SetNpcapIdle" xml:space="preserve"><value>Sin comprobar. Pulsa Comprobar captura.</value></data>
   <data name="SetAdminElevated" xml:space="preserve"><value>Ejecutándose elevado (administrador).</value></data>

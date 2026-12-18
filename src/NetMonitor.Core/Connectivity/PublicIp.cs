@@ -1,3 +1,5 @@
+using NetMonitor.Core.Demo;
+
 namespace NetMonitor.Core.Connectivity;
 
 /// <summary>Result of a public-IP lookup.</summary>
@@ -19,6 +21,12 @@ public static class PublicIp
 
     public static async Task<PublicIpInfo?> GetAsync(CancellationToken ct = default)
     {
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: a documentation-range address, so no lookup request leaves.
+            return DemoData.PublicIp;
+        }
+
         try
         {
             using var response = await Http

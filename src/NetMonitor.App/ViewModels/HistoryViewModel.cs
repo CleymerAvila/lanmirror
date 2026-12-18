@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NetMonitor.App.Localization;
 using NetMonitor.Core.Connectivity;
+using NetMonitor.Core.Demo;
 using NetMonitor.Core.Storage;
 
 namespace NetMonitor.App.ViewModels;
@@ -30,7 +31,10 @@ public sealed partial class HistoryViewModel : ObservableObject
 
     [ObservableProperty] public partial string TrafficSummaryLabel { get; set; } = string.Empty;
 
-    [ObservableProperty] public partial string DatabasePathLabel { get; set; } = App.Store.Path;
+    // Demo mode runs on an in-memory database: label it honestly instead of
+    // showing the ":memory:" connection string.
+    [ObservableProperty] public partial string DatabasePathLabel { get; set; }
+        = DemoMode.Enabled ? L.Get("DbDemoPath") : App.Store.Path;
 
     partial void OnRangeIndexChanged(int value) => Refresh();
 

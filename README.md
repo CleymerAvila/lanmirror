@@ -185,6 +185,26 @@ To test-install a package locally, trust the test certificate machine-wide
 once (elevated): `certutil -addstore Root <cer>`, then `Add-AppxPackage` with
 the WASDK dependency from `AppPackages\...\Dependencies\`.
 
+## Demo mode (Store screenshots)
+
+Setting the environment variable `LANMIRROR_DEMO=1` switches the app to
+canned, entirely fictional data: a made-up `192.168.1.0/24` LAN, public
+addresses from the RFC 5737/3849 documentation ranges, synthetic traffic
+counters, and an in-memory history database seeded with fake scans and speed
+tests. It exists so the Microsoft Store screenshots never expose a real
+network (IPs, MACs, hostnames, DNS, public IP, processes).
+
+Demo mode is enabled **only** by that environment variable — never by
+settings.json, and never by the shipped package — so a normal run cannot
+switch it on by accident. While it is on, the app performs no network
+activity at all: adapters are not enumerated, no packets are sent, no
+capture device is opened, and the user's real `netmonitor.db` is untouched.
+
+```powershell
+$env:LANMIRROR_DEMO = "1"
+.\src\NetMonitor.App\bin\Debug\net10.0-windows10.0.26100.0\LANMirror.exe
+```
+
 ## Layout
 
 - `src/NetMonitor.Core` — all logic, no UI dependencies: adapter inspection,

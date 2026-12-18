@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Dispatching;
 using NetMonitor.App.Localization;
 using NetMonitor.Core.Connectivity;
+using NetMonitor.Core.Demo;
 using NetMonitor.Core.Monitoring;
 using NetMonitor.Core.Net;
 using System.Net.NetworkInformation;
@@ -152,7 +153,14 @@ public sealed partial class DashboardViewModel : ObservableObject
         // --- throughput -----------------------------------------------------
         double down = 0, up = 0;
         long rxTotal = 0, txTotal = 0;
-        if (_primaryNic is not null)
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: synthetic counters feed the meter so the rates and the
+            // chart look alive without reading the real adapter.
+            (rxTotal, txTotal) = DemoData.NextCounters();
+            (down, up) = _rateMeter.Update(rxTotal, txTotal);
+        }
+        else if (_primaryNic is not null)
         {
             try
             {
@@ -230,7 +238,11 @@ public sealed partial class DashboardViewModel : ObservableObject
         }
 
         var snapshot = new Snapshot(
-            Adapter: _primaryNic is null ? null : AdapterInspector.GetPrimary(),
+            // In demo mode _primaryNic stays null (the fictional adapter id matches
+            // no real NIC), but the demo adapter must still be displayed.
+            Adapter: _primaryNic is null && !DemoMode.Enabled
+                ? null
+                : AdapterInspector.GetPrimary(),
             DownBps: down,
             UpBps: up,
             History: _rateMeter.History,

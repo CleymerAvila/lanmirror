@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Net;
+using NetMonitor.Core.Demo;
 
 namespace NetMonitor.Core.Connectivity;
 
@@ -31,6 +32,12 @@ public static class SpeedTestService
         IProgress<SpeedProgress>? progress = null,
         CancellationToken ct = default)
     {
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: a short fake run with progress, no bytes transferred.
+            return await DemoData.SimulateSpeedAsync(progress, ct).ConfigureAwait(false);
+        }
+
         var ping = await PingProbe.RunAsync(pingTarget, count: 4, timeoutMs: 1000, ct)
             .ConfigureAwait(false);
 

@@ -1,4 +1,5 @@
 using System.Net;
+using NetMonitor.Core.Demo;
 using NetMonitor.Core.Discovery;
 using NetMonitor.Core.Naming;
 using SharpPcap;
@@ -46,6 +47,13 @@ public sealed class PacketSniffer : IDisposable
     {
         description = string.Empty;
         error = null;
+
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: claim a simulated capture device instead of probing Npcap.
+            description = "Npcap (demo)";
+            return true;
+        }
 
         try
         {
@@ -126,6 +134,16 @@ public sealed class PacketSniffer : IDisposable
     public bool Start(string? preferredIpv4, IReadOnlyCollection<string> localIps, string? cidr)
     {
         Stop();
+
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: no real capture is opened; Snapshot() serves canned,
+            // growing counters so the Observed column fills up.
+            Error = null;
+            DemoData.ResetSniff();
+            _running = true;
+            return true;
+        }
 
         ICaptureDevice? device;
         try
@@ -270,6 +288,11 @@ public sealed class PacketSniffer : IDisposable
     /// <summary>Cumulative observed counters per remote IP since <see cref="Reset"/>.</summary>
     public IReadOnlyDictionary<string, (long Packets, long Bytes)> Snapshot()
     {
+        if (DemoMode.Enabled)
+        {
+            return DemoData.NextSniffSnapshot();
+        }
+
         lock (_gate)
         {
             return new Dictionary<string, (long, long)>(_counts, StringComparer.OrdinalIgnoreCase);

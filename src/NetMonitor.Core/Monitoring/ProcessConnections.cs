@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Runtime.InteropServices;
+using NetMonitor.Core.Demo;
 
 namespace NetMonitor.Core.Monitoring;
 
@@ -43,6 +44,12 @@ public static class ProcessConnections
     /// <summary>Processes with the most active (non-listening, connected) sockets.</summary>
     public static IReadOnlyList<ProcessNetworkInfo> GetTop(int limit = 8)
     {
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: canned ranking, the machine's real sockets are never read.
+            return DemoData.Processes(limit);
+        }
+
         var counts = new Dictionary<int, (int Conns, HashSet<string> Remotes)>();
 
         void Bump(int pid, string? remote)

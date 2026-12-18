@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NetMonitor.App.Localization;
+using NetMonitor.Core.Demo;
 using NetMonitor.Core.Localization;
 using NetMonitor.Core.Net;
 using NetMonitor.Core.Sniffing;
@@ -38,7 +39,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             "es" => 2,
             _ => 0,
         };
-        DatabasePath = App.Store.Path;
+        DatabasePath = DemoMode.Enabled ? L.Get("DbDemoPath") : App.Store.Path;
         IsAdmin = NetMonitor.Core.Discovery.SubnetHelper.IsAdmin();
     }
 

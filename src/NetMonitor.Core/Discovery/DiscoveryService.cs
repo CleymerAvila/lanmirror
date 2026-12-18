@@ -1,3 +1,4 @@
+using NetMonitor.Core.Demo;
 using NetMonitor.Core.Naming;
 
 namespace NetMonitor.Core.Discovery;
@@ -22,6 +23,17 @@ public sealed class DiscoveryService
         IProgress<string>? status = null,
         CancellationToken ct = default)
     {
+        if (DemoMode.Enabled)
+        {
+            // Demo mode: the fictional LAN, with just enough delay that the
+            // progress messages behave like a real scan.
+            status?.Report("Pinging hosts...");
+            await Task.Delay(700, ct).ConfigureAwait(false);
+            var demo = DemoData.NewDevices();
+            status?.Report($"Done: {demo.Count} device(s).");
+            return demo;
+        }
+
         var devices = new List<Device>();
 
         status?.Report("Pinging hosts...");
@@ -129,6 +141,13 @@ public sealed class DiscoveryService
         string gatewayIp,
         CancellationToken ct = default)
     {
+        if (DemoMode.Enabled)
+        {
+            // Demo devices ship with their final vendors (or none, for the
+            // Private MAC row); the IEEE database is never loaded.
+            return;
+        }
+
         var macs = devices
             .Where(d => d.Mac.Length > 0 && d.Vendor.Length == 0)
             .Select(d => d.Mac)

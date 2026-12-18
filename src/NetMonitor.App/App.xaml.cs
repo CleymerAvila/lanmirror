@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.UI.Xaml;
+using NetMonitor.Core.Demo;
 using NetMonitor.Core.Localization;
 using NetMonitor.Core.Storage;
 
@@ -129,6 +130,15 @@ public sealed partial class App : Application
     {
         try
         {
+            if (DemoMode.Enabled)
+            {
+                // Demo mode (Store screenshots): an empty in-memory database with
+                // fictional history - the user's real netmonitor.db is never touched.
+                var demo = new NetMonitorStore(":memory:");
+                DemoData.Seed(demo);
+                return demo;
+            }
+
             var store = new NetMonitorStore();
             store.PruneOlderThan(TimeSpan.FromDays(Math.Max(1, Settings.RetentionDays)));
             return store;

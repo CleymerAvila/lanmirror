@@ -179,7 +179,7 @@ the current user's store; the pfx lands in `build\` (git-ignored). Partner
 Center **re-signs** uploaded packages with the Store certificate, so before
 uploading set the `Publisher` in `src\NetMonitor.App\Package.appxmanifest` to
 the Publisher ID shown in Partner Center (Account → App identity). The
-`Identity Name` (`CleymerAvila.LANMirror`) must be reserved there first.
+`Identity Name` (`ClavDev.LANMirror-LocalNetworkMonitor`) must be reserved there first.
 
 To test-install a package locally, trust the test certificate machine-wide
 once (elevated): `certutil -addstore Root <cer>`, then `Add-AppxPackage` with

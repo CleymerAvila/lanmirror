@@ -3,7 +3,7 @@
 #   tools\make-package.ps1                 # x64 + ARM64 bundle (default)
 #   tools\make-package.ps1 -Arch x64       # single architecture
 #   tools\make-package.ps1 -CreateTestCert # (re)create the local test certificate
-#   tools\make-package.ps1 -CertificateThumbprint <thumb> -PfxPath <pfx> -PfxPassword <pw>
+#   tools\make-package.ps1 -CertificateThumbprint <thumb> -SignPfxPath <pfx> -SignPfxPassword <pw>
 #                                          # sign with the Partner Center identity cert
 #
 # Output: build\msix\*.msix (per arch) and
@@ -29,8 +29,10 @@ param(
     # Signing key for the bundle; defaults to the local test certificate.
     # Store submission: pass the .pfx whose subject matches the Publisher
     # identity in Package.appxmanifest (Partner Center re-signs afterwards).
-    [string]$PfxPath = "",
-    [string]$PfxPassword = "",
+    # NOTE: named SignPfx* on purpose - PowerShell parameters are
+    # case-insensitive and would collide with the $pfxPath script variables.
+    [string]$SignPfxPath = "",
+    [string]$SignPfxPassword = "",
 
     [switch]$CreateTestCert
 )
@@ -42,8 +44,8 @@ $buildDir = Join-Path $repoRoot "build"
 $pfxPath = Join-Path $buildDir "lanmirror-test.pfx"
 $pfxPassword = "lanmirror-test"          # test-only key, never used for Store
 $subject = "CN=LANMirror Test"
-if ($PfxPath) { $pfxPath = (Resolve-Path -Path $PfxPath).Path }
-if ($PfxPassword) { $pfxPassword = $PfxPassword }
+if ($SignPfxPath) { $pfxPath = (Resolve-Path -Path $SignPfxPath).Path }
+if ($SignPfxPassword) { $pfxPassword = $SignPfxPassword }
 
 # --- tools (makeappx/signtool ship in the Windows SDK BuildTools NuGet package)
 $sdkPkg = Get-ChildItem (Join-Path $env:USERPROFILE ".nuget\packages\microsoft.windows.sdk.buildtools") -Directory |
@@ -107,6 +109,15 @@ foreach ($rid in $rids) {
     if (-not $msix) { throw "Package for $archName not found." }
     Copy-Item $msix.FullName (Join-Path $buildDir "msix") -Force
     Write-Host "  -> $($msix.Name)"
+}
+
+# --- bundle signing key: trust it locally so `signtool verify` can build a
+# chain (self-signed identity certificate; the Store re-signs on ingestion)
+if ($SignPfxPath) {
+    $signCert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($pfxPath, $pfxPassword)
+    $cerFile = Join-Path $env:TEMP "lanmirror-sign.cer"
+    Export-Certificate -Cert $signCert -FilePath $cerFile -Type CERT | Out-Null
+    certutil -user -addstore Root $cerFile | Out-Null
 }
 
 # --- multi-arch bundle (skipped for single-arch builds: use the .msix directly)

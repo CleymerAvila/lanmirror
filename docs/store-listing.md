@@ -10,8 +10,8 @@ Third-party notices: <https://cleymeravila.github.io/lanmirror/third-party/>
 | --- | --- |
 | App name (reservation) | `LANMirror` |
 | Long display name | `LANMirror - Local Network Monitor` |
-| Publisher display name | `Cleymer Avila` |
-| Identity Name (package) | `CleymerAvila.LANMirror` |
+| Publisher display name | `ClavDev` |
+| Identity Name (package) | `ClavDev.LANMirror-LocalNetworkMonitor` |
 | Category | Utilities & tools |
 | Price | Free |
 | Privacy policy URL | `https://cleymeravila.github.io/lanmirror/privacy/` |

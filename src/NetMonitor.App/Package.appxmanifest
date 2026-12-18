@@ -8,14 +8,14 @@
        Publisher (CN=...) must match the Publisher ID shown in Partner Center
        (Account > App identity); for local/test builds any CN works with a
        self-signed certificate. -->
-  <Identity Name="CleymerAvila.LANMirror"
+  <Identity Name="ClavDev.LANMirror-LocalNetworkMonitor"
             Publisher="CN=20A7F571-92EC-4C98-8866-96AFA29137CC"
             Version="1.0.0.0"
             ProcessorArchitecture="neutral" />
 
   <Properties>
     <DisplayName>LANMirror - Local Network Monitor</DisplayName>
-    <PublisherDisplayName>Cleymer Avila</PublisherDisplayName>
+    <PublisherDisplayName>ClavDev</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 

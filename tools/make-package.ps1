@@ -3,6 +3,8 @@
 #   tools\make-package.ps1                 # x64 + ARM64 bundle (default)
 #   tools\make-package.ps1 -Arch x64       # single architecture
 #   tools\make-package.ps1 -CreateTestCert # (re)create the local test certificate
+#   tools\make-package.ps1 -CertificateThumbprint <thumb> -PfxPath <pfx> -PfxPassword <pw>
+#                                          # sign with the Partner Center identity cert
 #
 # Output: build\msix\*.msix (per arch) and
 #         build\bundle\NetMonitor.App_<version>_x64_arm64.msixbundle (signed).
@@ -24,6 +26,12 @@ param(
 
     [string]$CertificateThumbprint = "95A66F55941900A6FFB0E8609F478EE54340D637",
 
+    # Signing key for the bundle; defaults to the local test certificate.
+    # Store submission: pass the .pfx whose subject matches the Publisher
+    # identity in Package.appxmanifest (Partner Center re-signs afterwards).
+    [string]$PfxPath = "",
+    [string]$PfxPassword = "",
+
     [switch]$CreateTestCert
 )
 
@@ -34,6 +42,8 @@ $buildDir = Join-Path $repoRoot "build"
 $pfxPath = Join-Path $buildDir "lanmirror-test.pfx"
 $pfxPassword = "lanmirror-test"          # test-only key, never used for Store
 $subject = "CN=LANMirror Test"
+if ($PfxPath) { $pfxPath = (Resolve-Path -Path $PfxPath).Path }
+if ($PfxPassword) { $pfxPassword = $PfxPassword }
 
 # --- tools (makeappx/signtool ship in the Windows SDK BuildTools NuGet package)
 $sdkPkg = Get-ChildItem (Join-Path $env:USERPROFILE ".nuget\packages\microsoft.windows.sdk.buildtools") -Directory |

@@ -9,7 +9,7 @@
        (Account > App identity); for local/test builds any CN works with a
        self-signed certificate. -->
   <Identity Name="CleymerAvila.LANMirror"
-            Publisher="CN=LANMirror Test"
+            Publisher="CN=20A7F571-92EC-4C98-8866-96AFA29137CC"
             Version="1.0.0.0"
             ProcessorArchitecture="neutral" />
 

@@ -23,6 +23,11 @@ TestResults/
 *.nupkg
 packages/
 
+# HyperFrames promo video (sources committed; outputs and deps are local)
+video/**/renders/
+video/**/node_modules/
+video/**/.hyperframes/
+
 # OS junk
 Thumbs.db
 .DS_Store

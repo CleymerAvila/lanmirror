@@ -1,0 +1,85 @@
+<template>
+  <div id="root" data-composition-id="devices" data-width="1920" data-height="1080">
+    <div id="dv-shot" class="shot clip" data-start="0" data-duration="11" data-track-index="2">
+      <div id="dv-shot-kb" class="shot-kb">
+        <img src="assets/screenshot-2-devices-dark.png" alt="" />
+        <div
+          id="dv-hl"
+          class="clip"
+          data-start="4.33"
+          data-duration="1.5"
+          data-track-index="3"
+        ></div>
+      </div>
+    </div>
+
+    <div id="dv-title" class="clip" data-start="0.3" data-duration="10.4" data-track-index="3">
+      <p id="dv-title-text" class="h2" data-i18n="dv.title">Dispositivos</p>
+    </div>
+
+    <div id="dv-sub1" class="sub clip" data-start="0.6" data-duration="3.4" data-track-index="4">
+      <span id="dv-sub1-text" data-i18n="dv.sub1">10 dispositivos de un vistazo</span>
+    </div>
+
+    <div id="dv-sub2" class="sub clip" data-start="4.67" data-duration="5.9" data-track-index="4">
+      <span id="dv-sub2-text" data-i18n="dv.sub2">Cuando una MAC se oculta, se nota</span>
+    </div>
+  </div>
+
+  <script>
+    window.__hfI18n({
+      es: {
+        "dv.title": "Dispositivos",
+        "dv.sub1": "10 dispositivos de un vistazo",
+        "dv.sub2": "Cuando una MAC se oculta, se nota",
+      },
+      en: {
+        "dv.title": "Devices",
+        "dv.sub1": "10 devices at a glance",
+        "dv.sub2": "When a MAC hides, you'll see it",
+      },
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Hero move: a slow push that travels down the list of real demo devices.
+    tl.fromTo(
+      "#dv-shot-kb",
+      { scale: 1, xPercent: 0, yPercent: 0 },
+      { scale: 1.09, xPercent: 0, yPercent: -2.5, duration: 10, ease: "none" },
+      0.6,
+    );
+
+    tl.fromTo(
+      "#dv-title-text",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" },
+      0.35,
+    );
+
+    [
+      { clip: "dv-sub1", text: "dv-sub1-text", t: 0.6, end: 4.0 },
+      { clip: "dv-sub2", text: "dv-sub2-text", t: 4.67, end: 10.57 },
+    ].forEach(function (s) {
+      tl.fromTo(
+        "#" + s.text,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" },
+        s.t,
+      );
+      tl.to("#" + s.clip, { opacity: 0, duration: 0.16, ease: "power2.in" }, s.end - 0.16);
+    });
+
+    // The one focus: a frame around the row the UI labels "Private MAC".
+    tl.fromTo(
+      "#dv-hl",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.25, ease: "power2.out" },
+      4.33,
+    );
+    tl.to("#dv-hl", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.63);
+
+    window.__timelines["devices"] = tl;
+    tl.seek(0);
+  </script>
+</template>

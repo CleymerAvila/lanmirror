@@ -1,0 +1,59 @@
+<template>
+  <div id="root" data-composition-id="cta" data-width="1920" data-height="1080">
+    <div id="cta-stage" class="clip" data-start="0" data-duration="5" data-track-index="2">
+      <div id="cta-tile" class="tile">
+        <img src="assets/logo-mark.png" alt="" />
+      </div>
+      <div id="cta-copy">
+        <p id="cta-l1" class="h1" data-i18n="cta.l1">Descárgalo en</p>
+        <p id="cta-l2" class="h1" data-i18n="cta.l2">Microsoft Store</p>
+        <p id="cta-name" class="lede" data-i18n="cta.name">LANMirror</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__hfI18n({
+      es: {
+        "cta.l1": "Descárgalo en",
+        "cta.l2": "Microsoft Store",
+        "cta.name": "LANMirror",
+      },
+      en: {
+        "cta.l1": "Get it on",
+        "cta.l2": "Microsoft Store",
+        "cta.name": "LANMirror",
+      },
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#cta-tile",
+      { opacity: 0, scale: 0.84 },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" },
+      0.33,
+    );
+    tl.fromTo(
+      "#cta-l1",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.47, ease: "power4.out" },
+      0.7,
+    );
+    tl.fromTo(
+      "#cta-l2",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.47, ease: "power4.out" },
+      1.0,
+    );
+    tl.fromTo(
+      "#cta-name",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+      1.67,
+    );
+
+    window.__timelines["cta"] = tl;
+    tl.seek(0);
+  </script>
+</template>

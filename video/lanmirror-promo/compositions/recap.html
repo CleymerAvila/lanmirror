@@ -1,0 +1,65 @@
+<template>
+  <div id="root" data-composition-id="recap" data-width="1920" data-height="1080">
+    <div id="rc-stage" class="clip" data-start="0.33" data-duration="5.67" data-track-index="2">
+      <div id="rc-title-wrap">
+        <p id="rc-title" class="h2" data-i18n="rc.title">Por qué LANMirror</p>
+      </div>
+      <div id="rc-list" class="rc-list">
+        <div id="rc1" class="chip">
+          <i></i><b data-i18n="rc.1">Sin cuentas, sin telemetría</b>
+        </div>
+        <div id="rc2" class="chip">
+          <i></i><b data-i18n="rc.2">Fabricantes sin conexión</b>
+        </div>
+        <div id="rc3" class="chip">
+          <i></i><b data-i18n="rc.3">Interfaz en inglés y español</b>
+        </div>
+        <div id="rc4" class="chip">
+          <i></i><b data-i18n="rc.4">Windows 10 1809 o superior</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__hfI18n({
+      es: {
+        "rc.title": "Por qué LANMirror",
+        "rc.1": "Sin cuentas, sin telemetría",
+        "rc.2": "Fabricantes sin conexión",
+        "rc.3": "Interfaz en inglés y español",
+        "rc.4": "Windows 10 1809 o superior",
+      },
+      en: {
+        "rc.title": "Why LANMirror",
+        "rc.1": "No accounts, no telemetry",
+        "rc.2": "Offline vendor lookup",
+        "rc.3": "English and Spanish interface",
+        "rc.4": "Windows 10 1809 or newer",
+      },
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#rc-title",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" },
+      0.33,
+    );
+
+    // One hero move: the four claims land in sequence, 4 frames apart.
+    tl.fromTo(
+      "#rc-list .chip",
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power4.out", stagger: 0.133 },
+      0.75,
+    );
+
+    // The hold after the landing is a slow push, not a frozen frame.
+    tl.to("#rc-stage", { scale: 1.035, duration: 4.15, ease: "none" }, 1.75);
+
+    window.__timelines["recap"] = tl;
+    tl.seek(0);
+  </script>
+</template>

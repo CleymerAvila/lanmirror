@@ -1,0 +1,80 @@
+<template>
+  <div id="root" data-composition-id="benefits" data-width="1920" data-height="1080">
+    <div id="b1" class="clip b-line" data-start="0.3" data-duration="2.7" data-track-index="2">
+      <p id="b1-bad" class="b-bad">
+        <span data-i18n="b1.bad">Horas escaneando a mano</span>
+        <i id="b1-strike" class="b-strike"></i>
+      </p>
+      <p id="b1-good" class="b-good" data-i18n="b1.good">Un clic</p>
+    </div>
+
+    <div id="b2" class="clip b-line" data-start="3" data-duration="3.2" data-track-index="2">
+      <p id="b2-bad" class="b-bad">
+        <span data-i18n="b2.bad">¿Quién es este dispositivo?</span>
+        <i id="b2-strike" class="b-strike"></i>
+      </p>
+      <p id="b2-good" class="b-good" data-i18n="b2.good">Nombre, IP y MAC</p>
+    </div>
+
+    <div id="b3" class="clip b-line" data-start="6.2" data-duration="2.8" data-track-index="2">
+      <p id="b3-bad" class="b-bad">
+        <span data-i18n="b3.bad">MACs que se ocultan</span>
+        <i id="b3-strike" class="b-strike"></i>
+      </p>
+      <p id="b3-good" class="b-good" data-i18n="b3.good">Etiqueta clara</p>
+    </div>
+  </div>
+
+  <script>
+    window.__hfI18n({
+      es: {
+        "b1.bad": "Horas escaneando a mano",
+        "b1.good": "Un clic",
+        "b2.bad": "¿Quién es este dispositivo?",
+        "b2.good": "Nombre, IP y MAC",
+        "b3.bad": "MACs que se ocultan",
+        "b3.good": "Etiqueta clara",
+      },
+      en: {
+        "b1.bad": "Hours scanning by hand",
+        "b1.good": "One click",
+        "b2.bad": "Who is this device?",
+        "b2.good": "Name, IP and MAC",
+        "b3.bad": "MACs that hide themselves",
+        "b3.good": "A clear label",
+      },
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    const LINES = [
+      { id: "b1", t: 0.3 },
+      { id: "b2", t: 3 },
+      { id: "b3", t: 6.2 },
+    ];
+
+    LINES.forEach(function (line) {
+      tl.fromTo(
+        "#" + line.id + "-bad",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" },
+        line.t + 0.1,
+      );
+      tl.fromTo(
+        "#" + line.id + "-strike",
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.3, ease: "power2.out" },
+        line.t + 0.7,
+      );
+      tl.fromTo(
+        "#" + line.id + "-good",
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.47, ease: "power4.out" },
+        line.t + 1.1,
+      );
+    });
+
+    window.__timelines["benefits"] = tl;
+    tl.seek(0);
+  </script>
+</template>

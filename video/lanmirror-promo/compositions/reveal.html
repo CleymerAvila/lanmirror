@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #reveal-plane-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--brand);
+    }
+  </style>
+
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div
+      id="reveal-plane"
+      class="clip"
+      data-start="0"
+      data-duration="5"
+      data-track-index="1"
+    >
+      <div id="reveal-plane-fill"></div>
+    </div>
+
+    <div
+      id="reveal-body"
+      class="clip"
+      data-start="0.33"
+      data-duration="4.67"
+      data-track-index="2"
+    >
+      <div id="reveal-tile" class="tile">
+        <img src="assets/logo-mark.png" alt="" />
+      </div>
+      <p id="reveal-name" class="h1" data-i18n="reveal.name">LANMirror</p>
+      <p id="reveal-sub" class="lede" data-i18n="reveal.sub">Monitor de red local</p>
+    </div>
+  </div>
+
+  <script>
+    window.__hfI18n({
+      es: { "reveal.name": "LANMirror", "reveal.sub": "Monitor de red local" },
+      en: { "reveal.name": "LANMirror", "reveal.sub": "Local network monitor" },
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#reveal-plane-fill",
+      { yPercent: 100 },
+      { yPercent: 0, duration: 0.4, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo(
+      "#reveal-tile",
+      { opacity: 0, scale: 0.84 },
+      { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" },
+      0.33,
+    );
+    tl.fromTo(
+      "#reveal-name",
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" },
+      0.62,
+    );
+    tl.fromTo(
+      "#reveal-sub",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+      0.95,
+    );
+
+    // Hero move, continued: once the brand lands, the frame keeps breathing
+    // with a slow push so the last 3.5 s of the scene is never a dead frame.
+    tl.to("#reveal-body", { scale: 1.03, duration: 3.45, ease: "none" }, 1.45);
+
+    window.__timelines["reveal"] = tl;
+    tl.seek(0);
+  </script>
+</template>

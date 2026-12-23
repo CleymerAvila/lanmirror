@@ -1,0 +1,589 @@
+/* LANMirror promo film — shared styles.
+   Aspect differences are CSS custom properties set on <html> by each root
+   (index.html = 16:9, vertical/index.html = 9:16); scenes only consume vars. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  --ground: #1a0d33;
+  --ink: #f6f1ff;
+  --ink-dim: #b9a9e6;
+  --accent: #d7bdff;
+  --brand: #6633bf;
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* 16:9 defaults */
+  --display-size: 104px;
+  --body-size: 44px;
+  --mono-size: 36px;
+  --grid-cell: 96px;
+  --pad-l: 200px;
+  --pad-r: 200px;
+  --safe-top: 72px;
+  --safe-bottom: 72px;
+  --caption-bottom: 96px;
+  --shot-radius: 14px;
+}
+
+html.ar-vertical {
+  --display-size: 92px;
+  --body-size: 40px;
+  --mono-size: 34px;
+  --grid-cell: 72px;
+  --pad-l: 120px;
+  --pad-r: 192px;
+  --safe-top: 288px;
+  --safe-bottom: 672px;
+  --caption-bottom: 820px;
+  --shot-radius: 12px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--ground);
+  background-image:
+    repeating-linear-gradient(to right, rgba(215, 189, 255, 0.07) 0 1px, transparent 1px var(--grid-cell)),
+    repeating-linear-gradient(to bottom, rgba(215, 189, 255, 0.07) 0 1px, transparent 1px var(--grid-cell));
+  font-family: var(--font-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ typography */
+
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--display-size) * 0.64);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.lede {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--body-size);
+  line-height: 1.3;
+  color: var(--ink-dim);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--mono-size);
+  letter-spacing: 0.01em;
+}
+
+.accent {
+  color: var(--accent);
+}
+.dim {
+  color: var(--ink-dim);
+}
+.brand-ink {
+  color: var(--brand);
+}
+
+/* ---------------------------------------------------------- screenshots */
+
+.shot {
+  position: absolute;
+  border-radius: var(--shot-radius);
+  overflow: hidden;
+  background: #120826;
+  box-shadow: 0 26px 64px rgba(8, 3, 20, 0.6);
+}
+
+.shot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(215, 189, 255, 0.35);
+  z-index: 3;
+}
+
+.shot-kb {
+  position: absolute;
+  inset: 0;
+}
+
+.shot-kb img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* --------------------------------------------------------- action caption */
+
+.sub {
+  position: absolute;
+  left: var(--pad-l);
+  right: var(--pad-r);
+  bottom: var(--caption-bottom);
+}
+
+.sub > span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--body-size);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: rgba(26, 13, 51, 0.4);
+  border-left: 5px solid var(--accent);
+  padding: 12px 24px;
+}
+
+/* ------------------------------------------------------------- recap tags */
+
+.chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 30px;
+  background: rgba(102, 51, 191, 0.3);
+  border: 1px solid rgba(215, 189, 255, 0.45);
+  border-radius: 6px;
+}
+
+.chip > b {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--body-size) * 0.94);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.chip > i {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------ brand tile */
+
+.tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 22%;
+  box-shadow: 0 20px 48px rgba(8, 3, 20, 0.55);
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* --------------------------------------------------------- store badge */
+
+.store-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 34px;
+  background: var(--brand);
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(8, 3, 20, 0.5);
+}
+
+.store-badge > span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(var(--body-size) * 0.78);
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.store-badge > em {
+  font-style: normal;
+  display: flex;
+  gap: 5px;
+}
+
+.store-badge > em > i {
+  width: 20px;
+  height: 20px;
+  display: block;
+  background: #ffffff;
+  opacity: 0.92;
+}
+
+/* ------------------------------------------------------------- film fx */
+
+.film-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' seed='7'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+
+.film-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+/* ===================================================== shot 1 — hook */
+
+.hook-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#hook-net {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#hook-copy {
+  position: absolute;
+  left: var(--pad-l);
+  right: 760px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.hook-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+#hook-a,
+#hook-b {
+  font-size: calc(var(--display-size) * 0.72);
+}
+
+#hook-q {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--display-size) * 0.64);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--accent);
+  margin-top: 30px;
+}
+
+#hook-scan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 3;
+}
+
+#hook-scan-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+html.ar-vertical #hook-copy {
+  left: var(--pad-l);
+  right: var(--pad-r);
+  top: var(--safe-top);
+  bottom: auto;
+  justify-content: flex-start;
+}
+
+html.ar-vertical #hook-net {
+  /* 1080 × 608 keeps the SVG's 16:9 viewBox intact under `slice`, so no node
+     is cropped off the edge; the box also stops above the 9:16 safe zone. */
+  top: 660px;
+  height: 608px;
+}
+
+/* ============================================== shot 3 — reveal */
+
+#reveal-plane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#reveal-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-top) var(--pad-r) var(--safe-bottom) var(--pad-l);
+}
+
+#reveal-tile {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin-bottom: 46px;
+}
+
+#reveal-name {
+  text-align: center;
+}
+
+#reveal-sub {
+  margin-top: 20px;
+  text-align: center;
+  color: #eadcff;
+}
+
+html.ar-vertical #reveal-tile {
+  width: 320px;
+  height: 320px;
+}
+
+/* ======================================= shots 4–6 — the real app pages */
+
+#db-shot,
+#dv-shot,
+#sp-shot,
+#hi-shot {
+  left: 318px; /* (1920 − 1283) / 2: the frame is balanced, not left-heavy */
+  top: 130px;
+  width: 1283px;
+  height: 750px;
+}
+
+#db-shot,
+#dv-shot,
+#sp-shot {
+  z-index: 1;
+}
+
+#hi-shot {
+  z-index: 2;
+}
+
+html.ar-vertical #db-shot,
+html.ar-vertical #dv-shot,
+html.ar-vertical #sp-shot,
+html.ar-vertical #hi-shot {
+  left: 156px; /* (1080 − 768) / 2 */
+  top: 440px;
+  width: 768px;
+  height: 449px;
+}
+
+#db-title,
+#dv-title,
+#sp-title,
+#hi-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  text-align: center;
+  z-index: 2;
+}
+
+html.ar-vertical #db-title,
+html.ar-vertical #dv-title,
+html.ar-vertical #sp-title,
+html.ar-vertical #hi-title {
+  top: 330px;
+}
+
+#db-sub1,
+#db-sub2,
+#dv-sub1,
+#dv-sub2,
+#sp-sub1,
+#sp-sub2 {
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 4;
+}
+
+/* The one focus of the devices shot: the row the UI labels "Private MAC". */
+#dv-hl {
+  position: absolute;
+  left: 15.9%;
+  top: 37.8%;
+  width: 80.8%;
+  height: 5%;
+  right: auto;
+  bottom: auto;
+  border: 3px solid var(--accent);
+  border-radius: 6px;
+  background: rgba(215, 189, 255, 0.14);
+  z-index: 2;
+}
+
+/* The brand plane that swaps the speed-test shot for the history shot. */
+#sp-wipe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 6;
+}
+
+/* ================================================ shot 7 — recap */
+
+#rc-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 40px;
+  padding: var(--safe-top) var(--pad-r) var(--safe-bottom) var(--pad-l);
+  z-index: 2;
+}
+
+.rc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ================================================== shot 8 — CTA */
+
+#cta-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 44px;
+  padding: var(--safe-top) var(--pad-r) var(--safe-bottom) var(--pad-l);
+  z-index: 2;
+}
+
+#cta-tile {
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+
+#cta-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+#cta-l1,
+#cta-l2 {
+  font-size: calc(var(--display-size) * 0.9);
+  line-height: 0.98;
+}
+
+#cta-l2 {
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+#cta-name {
+  margin-top: 30px;
+}
+
+html.ar-vertical #cta-tile {
+  width: 260px;
+  height: 260px;
+}
+
+/* ================================================ shot 2 — benefits */
+
+.b-line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--safe-top) var(--pad-r) var(--safe-bottom) var(--pad-l);
+}
+
+.b-bad {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--display-size) * 0.5);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: rgba(246, 241, 255, 0.5);
+}
+
+.b-strike {
+  position: absolute;
+  left: -8px;
+  top: 52%;
+  width: calc(100% + 16px);
+  height: 7px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+
+.b-good {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--display-size) * 0.86);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html
+  lang="es"
+  class="ar-vertical"
+  data-composition-variables='[{"id":"lang","type":"enum","label":"Idioma / Language","default":"es","options":[{"value":"es","label":"Español"},{"value":"en","label":"English"}]}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <!-- This root lives one level down: every relative URL (film.css, the
+         mounted compositions and their images) must resolve against the
+         project root, so the document base is reset here. -->
+    <base href="../" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/film.css" />
+    <script>
+      window.__hfLang = function () {
+        try {
+          var v =
+            window.__hyperframes && window.__hyperframes.getVariables
+              ? window.__hyperframes.getVariables()
+              : null;
+          if (v && v.lang) return v.lang;
+        } catch (e) {}
+        if (window.__HF_LANG) return window.__HF_LANG;
+        return "es";
+      };
+      try {
+        var v0 =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : null;
+        if (v0 && v0.lang) window.__HF_LANG = v0.lang;
+      } catch (e) {}
+
+      window.__hfI18n = function (dict) {
+        var lang = window.__hfLang();
+        if (!dict[lang]) lang = "es";
+        var t = dict[lang];
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(t, k)) nodes[i].textContent = t[k];
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="60"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="hook"
+        class="clip"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="benefits"
+        class="clip"
+        data-composition-id="benefits"
+        data-composition-src="compositions/benefits.html"
+        data-start="5"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="reveal"
+        class="clip"
+        data-composition-id="reveal"
+        data-composition-src="compositions/reveal.html"
+        data-start="14"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="dashboard"
+        class="clip"
+        data-composition-id="dashboard"
+        data-composition-src="compositions/dashboard.html"
+        data-start="19"
+        data-duration="10"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="devices"
+        class="clip"
+        data-composition-id="devices"
+        data-composition-src="compositions/devices.html"
+        data-start="29"
+        data-duration="11"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="speed"
+        class="clip"
+        data-composition-id="speed"
+        data-composition-src="compositions/speed.html"
+        data-start="40"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="recap"
+        class="clip"
+        data-composition-id="recap"
+        data-composition-src="compositions/recap.html"
+        data-start="49"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="cta"
+        class="clip"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-start="55"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div id="film-fx" class="film-fx"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

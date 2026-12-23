@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #sp-wipe-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--brand);
+    }
+  </style>
+
+  <div id="root" data-composition-id="speed" data-width="1920" data-height="1080">
+    <div id="sp-shot" class="shot clip" data-start="0" data-duration="5.2" data-track-index="2">
+      <div id="sp-shot-kb" class="shot-kb">
+        <img src="assets/screenshot-4-speedtest-dark.png" alt="" />
+      </div>
+    </div>
+
+    <div id="hi-shot" class="shot clip" data-start="5.2" data-duration="3.8" data-track-index="2">
+      <div id="hi-shot-kb" class="shot-kb">
+        <img src="assets/screenshot-3-history-dark.png" alt="" />
+      </div>
+    </div>
+
+    <div id="sp-title" class="clip" data-start="0.3" data-duration="4.9" data-track-index="3">
+      <p id="sp-title-text" class="h2" data-i18n="sp.title">Prueba de velocidad</p>
+    </div>
+
+    <div id="hi-title" class="clip" data-start="5.5" data-duration="3.2" data-track-index="3">
+      <p id="hi-title-text" class="h2" data-i18n="hi.title">Historial</p>
+    </div>
+
+    <div id="sp-sub1" class="sub clip" data-start="0.6" data-duration="3.4" data-track-index="4">
+      <span id="sp-sub1-text" data-i18n="sp.sub1">Descarga, subida y ping</span>
+    </div>
+
+    <div id="sp-sub2" class="sub clip" data-start="5.6" data-duration="3.4" data-track-index="4">
+      <span id="sp-sub2-text" data-i18n="hi.sub2">Guardado en local, exportable a CSV</span>
+    </div>
+
+    <div id="sp-wipe" class="clip" data-start="4.9" data-duration="0.6" data-track-index="5">
+      <div id="sp-wipe-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__hfI18n({
+      es: {
+        "sp.title": "Prueba de velocidad",
+        "sp.sub1": "Descarga, subida y ping",
+        "hi.title": "Historial",
+        "hi.sub2": "Guardado en local, exportable a CSV",
+      },
+      en: {
+        "sp.title": "Speed test",
+        "sp.sub1": "Download, upload and ping",
+        "hi.title": "History",
+        "hi.sub2": "Stored locally, exportable to CSV",
+      },
+    });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Hero move on shot one: a slow push on the real result cards.
+    tl.fromTo(
+      "#sp-shot-kb",
+      { scale: 1, xPercent: 0, yPercent: 0 },
+      { scale: 1.08, xPercent: -1.5, yPercent: 0, duration: 4.4, ease: "none" },
+      0.6,
+    );
+
+    // Shot two lands and holds; its own smaller drift keeps it alive.
+    tl.fromTo(
+      "#hi-shot-kb",
+      { scale: 1.04, xPercent: 1.5, yPercent: 0 },
+      { scale: 1, xPercent: 0, yPercent: 0, duration: 0.5, ease: "power2.out" },
+      5.2,
+    );
+    tl.to(
+      "#hi-shot-kb",
+      { scale: 1.06, xPercent: -1.5, duration: 3.2, ease: "none" },
+      5.7,
+    );
+
+    // Brand plane sweeps the frame; both shots swap while it fully covers.
+    tl.fromTo(
+      "#sp-wipe-fill",
+      { xPercent: -101 },
+      { xPercent: 101, duration: 0.6, ease: "power1.inOut" },
+      4.9,
+    );
+
+    [
+      { text: "sp-title-text", t: 0.35 },
+      { text: "hi-title-text", t: 5.55 },
+    ].forEach(function (s) {
+      tl.fromTo(
+        "#" + s.text,
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" },
+        s.t,
+      );
+    });
+
+    [
+      { clip: "sp-sub1", text: "sp-sub1-text", t: 0.6, end: 4.0 },
+      { clip: "sp-sub2", text: "sp-sub2-text", t: 5.6, end: 9.0 },
+    ].forEach(function (s) {
+      tl.fromTo(
+        "#" + s.text,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" },
+        s.t,
+      );
+      if (s.end < 8.9) {
+        tl.to("#" + s.clip, { opacity: 0, duration: 0.16, ease: "power2.in" }, s.end - 0.16);
+      }
+    });
+
+    window.__timelines["speed"] = tl;
+    tl.seek(0);
+  </script>
+</template>

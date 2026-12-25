@@ -40,7 +40,9 @@ html.ar-vertical {
   --pad-r: 192px;
   --safe-top: 288px;
   --safe-bottom: 672px;
-  --caption-bottom: 820px;
+  /* Below the enlarged shot (ends 1147px): caption bottom edge lands at
+     y=1230, still inside the 1248px platform safe area. */
+  --caption-bottom: 690px;
   --shot-radius: 12px;
 }
 
@@ -419,10 +421,24 @@ html.ar-vertical #db-shot,
 html.ar-vertical #dv-shot,
 html.ar-vertical #sp-shot,
 html.ar-vertical #hi-shot {
-  left: 156px; /* (1080 − 768) / 2 */
-  top: 440px;
-  width: 768px;
-  height: 449px;
+  /* Full-bleed 9:16: the screenshots drop their letterbox and crop the app's
+     navigation sidebar, which puts the real content ~27% larger than the old
+     768px box. Title ends ~352px, the caption now sits at 690px from the
+     bottom (y ≈ 1156–1230), and the shot fits 400–1147px inside the 1248px
+     platform safe area. */
+  left: 0;
+  top: 400px;
+  width: 1080px;
+  height: 747px;
+}
+
+/* Cover + right-of-center: the app's 290px navigation sidebar is what gets
+   cropped, and 11% of the frame is left showing its empty edge so the
+   content column survives the Ken Burns push (a right-aligned crop would
+   slide the cards out of frame as the shot zooms). */
+html.ar-vertical .shot-kb img {
+  object-fit: cover;
+  object-position: 89% 50%;
 }
 
 #db-title,
@@ -441,7 +457,7 @@ html.ar-vertical #db-title,
 html.ar-vertical #dv-title,
 html.ar-vertical #sp-title,
 html.ar-vertical #hi-title {
-  top: 330px;
+  top: 292px; /* clears the shot that now starts at 420px */
 }
 
 #db-sub1,
@@ -456,7 +472,9 @@ html.ar-vertical #hi-title {
   z-index: 4;
 }
 
-/* The one focus of the devices shot: the row the UI labels "Private MAC". */
+/* The one focus of the devices shot: the row the UI labels "Private MAC".
+   In 9:16 the sidebar is cropped away (see .shot-kb img above), so the row
+   now starts at the very left of the frame and the box follows it. */
 #dv-hl {
   position: absolute;
   left: 15.9%;
@@ -469,6 +487,11 @@ html.ar-vertical #hi-title {
   border-radius: 6px;
   background: rgba(215, 189, 255, 0.14);
   z-index: 2;
+}
+
+html.ar-vertical #dv-hl {
+  left: 0.6%;
+  width: 95.5%;
 }
 
 /* The brand plane that swaps the speed-test shot for the history shot. */

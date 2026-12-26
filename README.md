@@ -169,9 +169,9 @@ powershell -ExecutionPolicy Bypass -File tools\make-package.ps1 -CreateTestCert 
 
 Output:
 
-- `build\msix\NetMonitor.App_1.0.0.0_x64.msix` / `..._arm64.msix` — per-arch
+- `build\msix\NetMonitor.App_1.0.1.0_x64.msix` / `..._arm64.msix` — per-arch
   packages, signed with the local test certificate;
-- `build\bundle\NetMonitor.App_1.0.0.0_x64_arm64.msixbundle` — multi-arch
+- `build\bundle\NetMonitor.App_1.0.1.0_x64_arm64.msixbundle` — multi-arch
   bundle (the upload artifact for Partner Center).
 
 The first run creates a self-signed test certificate (`CN=LANMirror Test`) in

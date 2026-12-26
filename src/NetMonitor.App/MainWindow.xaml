@@ -5,51 +5,81 @@
     xmlns:views="using:NetMonitor.App.Views"
     Title="LANMirror">
 
-    <NavigationView
-        x:Name="Nav"
-        IsBackButtonVisible="Collapsed"
-        IsSettingsVisible="False"
-        PaneDisplayMode="Left"
-        OpenPaneLength="220"
-        CompactPaneLength="48"
-        Background="{ThemeResource AppPaneBackgroundBrush}"
-        SelectionChanged="Nav_SelectionChanged">
-
-        <NavigationView.PaneHeader>
-            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="2,4,0,4">
-                <Image Source="ms-appx:///Assets/app.png" Width="26" Height="26" Stretch="UniformToFill" />
-                <TextBlock x:Uid="AppTitle" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" />
+    <!-- Row 0 is the extended title bar. It is painted with the app's own
+         theme (AppPaneBackgroundBrush) instead of Windows' caption, so a dark
+         app no longer sits under a white system bar; it is also the drag
+         region registered with SetTitleBar(). -->
+    <Grid x:Name="Root" RowDefinitions="32,*">
+        <Grid x:Name="TitleBar" Grid.Row="0" Background="{ThemeResource AppPaneBackgroundBrush}">
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="8"
+                Margin="14,0,0,0"
+                VerticalAlignment="Center">
+                <Image
+                    Source="ms-appx:///Assets/app.png"
+                    Width="16"
+                    Height="16"
+                    Stretch="UniformToFill"
+                    VerticalAlignment="Center" />
+                <TextBlock
+                    x:Uid="AppTitle"
+                    FontSize="12"
+                    VerticalAlignment="Center"
+                    Opacity="0.9" />
             </StackPanel>
-        </NavigationView.PaneHeader>
+        </Grid>
 
-        <NavigationView.MenuItems>
-            <NavigationViewItem x:Uid="NavDashboard" Tag="dashboard" IsSelected="True">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xE80F;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-            <NavigationViewItem x:Uid="NavDevices" Tag="devices">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xE7F4;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-            <NavigationViewItem x:Uid="NavHistory" Tag="history">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xE81C;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-            <NavigationViewItem x:Uid="NavSpeed" Tag="speed">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xE945;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-            <NavigationViewItem x:Uid="NavSettings" Tag="settings">
-                <NavigationViewItem.Icon>
-                    <FontIcon Glyph="&#xE713;" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
-        </NavigationView.MenuItems>
+        <NavigationView
+            x:Name="Nav"
+            Grid.Row="1"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            PaneDisplayMode="Left"
+            OpenPaneLength="220"
+            CompactPaneLength="48"
+            Background="{ThemeResource AppPaneBackgroundBrush}"
+            SelectionChanged="Nav_SelectionChanged">
 
-        <Frame x:Name="ContentFrame" />
-    </NavigationView>
+            <!-- Unchanged from the original shell: the title bar above now
+                 repeats the window title the way the system caption used to,
+                 so the pane keeps its own logo + name exactly as before. -->
+            <NavigationView.PaneHeader>
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="2,4,0,4">
+                    <Image Source="ms-appx:///Assets/app.png" Width="26" Height="26" Stretch="UniformToFill" />
+                    <TextBlock x:Uid="AppTitle" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" />
+                </StackPanel>
+            </NavigationView.PaneHeader>
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Uid="NavDashboard" Tag="dashboard" IsSelected="True">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavDevices" Tag="devices">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7F4;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavHistory" Tag="history">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE81C;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavSpeed" Tag="speed">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE945;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="NavSettings" Tag="settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame" />
+        </NavigationView>
+    </Grid>
 </Window>

@@ -5,7 +5,7 @@
 # Outputs (src\NetMonitor.App\Assets):
 #   app.ico / app.png                     window + sidebar icon (rounded plate)
 #   Square44x44Logo.scale-*.png           app-list logo (rounded, full glyph)
-#   Square44x44Logo.targetsize-*          taskbar/Start: plate, dark, light variants
+#   Square44x44Logo.targetsize-*          taskbar/Start: rounded plate, every variant
 #   Square150x150Logo.scale-*.png         medium tile (full bleed)
 #   StoreLogo.scale-*.png                 Microsoft Store logo (full bleed)
 #   Wide310x150Logo.scale-*.png           wide tile (gradient + centered glyph)
@@ -333,24 +333,18 @@ foreach ($s in 100, 125, 150, 200, 400) {
     Save-Png $b "Square44x44Logo.scale-$s.png"
 }
 
-# --- targetsize set: plate + dark (unplated) + light (lightunplated) ---
-$lightTint = [System.Drawing.Color]::FromArgb(255, 0x66, 0x33, 0xBF)  # brand accent #6633BF
+# --- targetsize set: the same rounded brand plate in every variant ---
+# Windows picks one of three filenames per taskbar theme: the default, the
+# _altform-unplated one on a dark taskbar and _altform-lightunplated on a light
+# one. Emitting the plate in all three is what keeps the real icon visible
+# everywhere - the unplated pair used to be a bare glyph on transparency, so a
+# dark taskbar showed a white drawing with no purple background at all.
 foreach ($sz in 16, 24, 32, 48, 256) {
-    # default: full-colour rounded plate (shown on a system plate)
-    $plate = [IconGen]::Scale($master, $sz, $sz)
-    [IconGen]::RoundCorners($plate, 0.22)
-    Save-Png $plate "Square44x44Logo.targetsize-$sz.png"
-
-    # dark theme: white/lavender glyphs, transparent background
-    $dark = [IconGen]::Scale($glyphLayer, $sz, $sz)
-    [IconGen]::FillTransparent($dark, [System.Drawing.Color]::White)
-    Save-Png $dark "Square44x44Logo.targetsize-${sz}_altform-unplated.png"
-
-    # light theme: brand-purple glyphs, transparent background
-    $tinted = [IconGen]::Tint($glyphLayer, $lightTint)
-    $light = [IconGen]::Scale($tinted, $sz, $sz)
-    $tinted.Dispose()
-    Save-Png $light "Square44x44Logo.targetsize-${sz}_altform-lightunplated.png"
+    foreach ($suffix in "", "_altform-unplated", "_altform-lightunplated") {
+        $plate = [IconGen]::Scale($master, $sz, $sz)
+        [IconGen]::RoundCorners($plate, 0.22)
+        Save-Png $plate "Square44x44Logo.targetsize-$sz$suffix.png"
+    }
 }
 
 # --- Square150x150Logo / StoreLogo: full bleed, no rounding ---

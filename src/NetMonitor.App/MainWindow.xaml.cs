@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using NetMonitor.App.Views;
+using Windows.UI;
 
 namespace NetMonitor.App;
 
@@ -46,23 +47,103 @@ public sealed partial class MainWindow : Window
             App.WriteCrashLog($"AppWindow.SetIcon failed: {ex.Message}");
         }
 
+        // Take the caption over: Windows draws it in its own theme, so a dark
+        // app on a light desktop used to sit under a white bar. TitleBar (row 0
+        // of the XAML) carries the app's theme colour and is the drag region.
+        try
+        {
+            ExtendsContentIntoTitleBar = true;
+            SetTitleBar(TitleBar);
+            Root.ActualThemeChanged += (_, _) => ApplyTitleBarTheme();
+        }
+        catch (Exception ex)
+        {
+            App.WriteCrashLog($"SetTitleBar failed: {ex.Message}");
+        }
+
         ApplyTheme(App.Settings.Theme);
         Navigate("dashboard");
     }
 
     /// <summary>
     /// Applies the saved theme ("System", "Light" or "Dark") to the window root.
-    /// Everything below <see cref="Nav"/> inherits it, so ThemeResource lookups
-    /// (the App.xaml palette) repaint immediately.
+    /// Everything below <see cref="Root"/> inherits it, so ThemeResource lookups
+    /// (the App.xaml palette) repaint immediately - including the title bar,
+    /// which sits beside the NavigationView and would otherwise stay on the
+    /// system theme.
     /// </summary>
     public void ApplyTheme(string theme)
     {
-        Nav.RequestedTheme = theme switch
+        Root.RequestedTheme = theme switch
         {
             "Light" => ElementTheme.Light,
             "Dark" => ElementTheme.Dark,
             _ => ElementTheme.Default,
         };
+
+        ApplyTitleBarTheme();
+    }
+
+    // Caption palette. The buttons themselves are drawn by the system, so these
+    // are the only part of the title bar the app does not paint directly.
+    private static readonly Color DarkPane = Color.FromArgb(255, 0x1A, 0x1A, 0x1A);
+    private static readonly Color LightPane = Color.FromArgb(255, 0xF6, 0xF5, 0xFA);
+    private static readonly Color DarkInk = Color.FromArgb(255, 0xF6, 0xF1, 0xFF);
+    private static readonly Color LightInk = Color.FromArgb(255, 0x1A, 0x1A, 0x1A);
+    private static readonly Color DarkInkDim = Color.FromArgb(255, 0x7A, 0x70, 0x93);
+    private static readonly Color LightInkDim = Color.FromArgb(255, 0x9A, 0x93, 0xAD);
+    private static readonly Color DarkHover = Color.FromArgb(255, 0x2A, 0x21, 0x40);
+    private static readonly Color LightHover = Color.FromArgb(255, 0xE4, 0xD9, 0xFF);
+    private static readonly Color DarkPressed = Color.FromArgb(255, 0x3A, 0x30, 0x55);
+    private static readonly Color LightPressed = Color.FromArgb(255, 0xD7, 0xBD, 0xFF);
+    private static readonly Color Clear = Color.FromArgb(0, 0, 0, 0);
+
+    /// <summary>True when Windows is running in a high-contrast scheme.</summary>
+    private static bool IsHighContrast()
+    {
+        try
+        {
+            return new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Matches the system caption buttons to the app's effective theme. Runs on
+    /// construction and on every theme change, because leaving the defaults
+    /// means light buttons over a dark title bar.
+    /// </summary>
+    private void ApplyTitleBarTheme()
+    {
+        try
+        {
+            var titleBar = AppWindow.TitleBar;
+            var theme = Root.ActualTheme;
+            var dark = theme == ElementTheme.Dark;
+
+            titleBar.BackgroundColor = dark ? DarkPane : LightPane;
+            titleBar.ButtonBackgroundColor = Clear;
+            titleBar.ButtonInactiveBackgroundColor = Clear;
+
+            // High contrast is left to the system: our palette would fight the
+            // scheme the user chose in Windows.
+            if (IsHighContrast())
+            {
+                return;
+            }
+
+            titleBar.ButtonForegroundColor = dark ? DarkInk : LightInk;
+            titleBar.ButtonInactiveForegroundColor = dark ? DarkInkDim : LightInkDim;
+            titleBar.ButtonHoverBackgroundColor = dark ? DarkHover : LightHover;
+            titleBar.ButtonPressedBackgroundColor = dark ? DarkPressed : LightPressed;
+        }
+        catch (Exception ex)
+        {
+            App.WriteCrashLog($"ApplyTitleBarTheme failed: {ex.Message}");
+        }
     }
 
     /// <summary>

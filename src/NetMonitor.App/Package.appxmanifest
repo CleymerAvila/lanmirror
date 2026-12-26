@@ -10,7 +10,7 @@
        self-signed certificate. -->
   <Identity Name="ClavDev.LANMirror-LocalNetworkMonitor"
             Publisher="CN=20A7F571-92EC-4C98-8866-96AFA29137CC"
-            Version="1.0.0.0"
+            Version="1.0.1.0"
             ProcessorArchitecture="neutral" />
 
   <Properties>

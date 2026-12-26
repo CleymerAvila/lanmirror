@@ -92,7 +92,10 @@ Ensure-TestCert
 
 # --- build per architecture
 $rids = if ($Arch -eq "all") { @("win-x64", "win-arm64") } else { @("win-$Arch") }
-New-Item -ItemType Directory -Force -Path (Join-Path $buildDir "msix") | Out-Null
+$stagingDir = Join-Path $buildDir "msix"
+New-Item -ItemType Directory -Force -Path $stagingDir | Out-Null
+# Stale packages from an older version would otherwise be bundled as well.
+Get-ChildItem $stagingDir -Filter *.msix | Remove-Item -Force
 
 foreach ($rid in $rids) {
     Write-Host "Building $rid ..." -ForegroundColor Cyan
@@ -103,11 +106,18 @@ foreach ($rid in $rids) {
         -p:PackageCertificateThumbprint=$CertificateThumbprint -v:m
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for $rid" }
 
+    # Depending on the Windows App SDK packaging targets the per-arch package
+    # lands either in AppPackages\ or next to the build output in bin\, so look
+    # in both and take the one just produced.
     $archName = $rid -replace "win-", ""
-    $msix = Get-ChildItem (Join-Path $repoRoot "src\NetMonitor.App\AppPackages") -Recurse `
-        -Filter "*_$archName.msix" | Select-Object -First 1
+    $roots = @(
+        (Join-Path $repoRoot "src\NetMonitor.App\AppPackages"),
+        (Join-Path $repoRoot "src\NetMonitor.App\bin")
+    ) | Where-Object { Test-Path $_ }
+    $msix = Get-ChildItem $roots -Recurse -Filter "*_$archName.msix" -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $msix) { throw "Package for $archName not found." }
-    Copy-Item $msix.FullName (Join-Path $buildDir "msix") -Force
+    Copy-Item $msix.FullName $stagingDir -Force
     Write-Host "  -> $($msix.Name)"
 }
 

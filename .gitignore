@@ -27,6 +27,7 @@ packages/
 video/**/renders/
 video/**/node_modules/
 video/**/.hyperframes/
+video/**/.thumbnails/
 
 # OS junk
 Thumbs.db

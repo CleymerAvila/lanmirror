@@ -4,7 +4,7 @@ using NetMonitor.App.ViewModels;
 
 namespace NetMonitor.App.Views;
 
-/// <summary>One-click Cloudflare speed test.</summary>
+/// <summary>One-click speed test: Cloudflare first, M-Lab ndt7 as fallback.</summary>
 public sealed partial class SpeedPage : Page
 {
     private readonly SpeedViewModel _viewModel;
@@ -21,5 +21,6 @@ public sealed partial class SpeedPage : Page
     {
         base.OnNavigatedTo(e);
         _viewModel.RefreshRecent();
+        _viewModel.RefreshQuota(); // the daily cap may have changed in Settings
     }
 }

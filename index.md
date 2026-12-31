@@ -12,9 +12,9 @@ connection info and every device on the LAN.
 ## Documents
 
 - **[Privacy policy](privacy/)** — what the app stores, what leaves your
-  machine (exactly three destinations), and what it never does.
+  machine (exactly four destinations), and what it never does.
 - **[Third-party notices](third-party/)** — every external service and
-  embedded data source with verified license terms (ipify, Cloudflare,
+  embedded data source with verified license terms (ipify, Cloudflare, M-Lab,
   Npcap, IEEE OUI, .NET).
 
 ## Contact

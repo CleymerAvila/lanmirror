@@ -36,7 +36,8 @@ and see a clear "Private MAC" label when a device masks its real hardware
 address.
 
 **Keep track.** Browse scan history, run an internet speed test against
-Cloudflare, and export your tables as CSV.
+public servers (Cloudflare first, M-Lab as automatic fallback), and export
+your tables as CSV.
 
 **Honest by design**
 
@@ -56,7 +57,7 @@ Works on Windows 10 (1809 or later) and Windows 11, x64 and ARM64.
 - LAN device discovery with offline IEEE vendor lookup
 - Private MAC detection with a clear "Private MAC" label
 - Scan history with CSV export
-- Internet speed test (Cloudflare) and per-process connection overview
+- Internet speed test with automatic fallback (Cloudflare → M-Lab) and per-process connection overview
 - English and Spanish UI, light/dark/system theme
 
 ### What's new in this version
@@ -88,7 +89,8 @@ incorporada que funciona totalmente sin conexión, y ve una etiqueta clara de
 «MAC privada» cuando un dispositivo oculta su dirección de hardware real.
 
 **Lleva un registro.** Consulta el historial de escaneos, ejecuta una prueba de
-velocidad contra Cloudflare y exporta tus tablas a CSV.
+velocidad contra servidores públicos (Cloudflare primero y M-Lab como
+respaldo automático), y exporta tus tablas a CSV.
 
 **Honesto por diseño**
 
@@ -109,7 +111,7 @@ ARM64.
 - Descubrimiento de dispositivos con búsqueda de fabricantes sin conexión
 - Detección de MAC privada con etiqueta clara «MAC privada»
 - Historial de escaneos con exportación a CSV
-- Prueba de velocidad (Cloudflare) y resumen de conexiones por proceso
+- Prueba de velocidad con respaldo automático (Cloudflare → M-Lab) y resumen de conexiones por proceso
 - Interfaz en inglés y español, tema claro/oscuro/sistema
 
 ### Novedades de esta versión

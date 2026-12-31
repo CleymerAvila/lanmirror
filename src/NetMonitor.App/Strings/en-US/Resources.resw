@@ -130,7 +130,7 @@
 
   <!-- Speed test page -->
   <data name="SpdTitle.Text" xml:space="preserve"><value>Speed test</value></data>
-  <data name="SpdSubtitle.Text" xml:space="preserve"><value>Ping, download and upload against speed.cloudflare.com</value></data>
+  <data name="SpdSubtitle.Text" xml:space="preserve"><value>Ping, download and upload against public speed servers</value></data>
   <data name="SpdRun.Text" xml:space="preserve"><value>Run speed test</value></data>
   <data name="SpdCancel.Content" xml:space="preserve"><value>Cancel</value></data>
   <data name="SpdDownload.Text" xml:space="preserve"><value>DOWNLOAD</value></data>
@@ -154,6 +154,21 @@
   <data name="SpeedFailLabel" xml:space="preserve"><value>failed</value></data>
   <data name="SpeedPhaseDownload" xml:space="preserve"><value>download</value></data>
   <data name="SpeedPhaseUpload" xml:space="preserve"><value>upload</value></data>
+  <data name="SpeedPartial" xml:space="preserve"><value>Done - one phase failed.</value></data>
+  <data name="SpeedPhaseFailedFmt" xml:space="preserve"><value>{0} failed: {1}</value></data>
+  <data name="SpeedErrTimeout" xml:space="preserve"><value>timed out</value></data>
+  <data name="SpeedErrBlocked" xml:space="preserve"><value>blocked by the server (HTTP {0})</value></data>
+  <data name="SpeedErrRateLimited" xml:space="preserve"><value>rate limited by the server (HTTP 429)</value></data>
+  <data name="SpeedErrPayload" xml:space="preserve"><value>payload rejected (HTTP {0})</value></data>
+  <data name="SpeedErrServer" xml:space="preserve"><value>server error (HTTP {0})</value></data>
+  <data name="SpeedErrNetwork" xml:space="preserve"><value>no connection to the server</value></data>
+  <data name="SpeedErrUnknown" xml:space="preserve"><value>unknown error</value></data>
+
+  <!-- Speed test quota line -->
+  <data name="SpdQuotaFmt" xml:space="preserve"><value>{0} of {1} speed tests left today</value></data>
+  <data name="SpdQuotaNone" xml:space="preserve"><value>Daily speed-test limit reached - resets at midnight.</value></data>
+  <data name="SpdCooldownFmt" xml:space="preserve"><value>Next speed test in {0} s</value></data>
+  <data name="SpdProviderFmt" xml:space="preserve"><value>Provider: {0}</value></data>
 
   <!-- Settings page -->
   <data name="SetTitle.Text" xml:space="preserve"><value>Settings</value></data>
@@ -180,6 +195,11 @@
   <data name="SetDays365.Content" xml:space="preserve"><value>365 days</value></data>
   <data name="SetPruneNow.Content" xml:space="preserve"><value>Prune now</value></data>
   <data name="SetPayload.Text" xml:space="preserve"><value>Speed test payload</value></data>
+  <data name="SetDailyLimit.Text" xml:space="preserve"><value>Speed tests per day</value></data>
+  <data name="SetLimit5.Content" xml:space="preserve"><value>5</value></data>
+  <data name="SetLimit10.Content" xml:space="preserve"><value>10</value></data>
+  <data name="SetLimit20.Content" xml:space="preserve"><value>20</value></data>
+  <data name="SetLimit50.Content" xml:space="preserve"><value>50</value></data>
   <data name="SetPacketCapture.Text" xml:space="preserve"><value>PACKET CAPTURE (NPCAP)</value></data>
   <data name="SetCheckCapture.Content" xml:space="preserve"><value>Check packet capture</value></data>
   <data name="SetSniffNote.Text" xml:space="preserve"><value>Sniffing only observes broadcast/multicast traffic plus traffic to/from this PC; it cannot measure other devices' total bandwidth on a switched network.</value></data>

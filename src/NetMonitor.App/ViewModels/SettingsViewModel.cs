@@ -19,6 +19,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 {
     private static readonly int[] RetentionOptions = [7, 30, 90, 365];
     private static readonly int[] SizeOptions = [10, 25, 50, 100];
+    private static readonly int[] LimitOptions = [5, 10, 20, 50];
 
     public SettingsViewModel()
     {
@@ -27,6 +28,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         SniffByDefault = settings.SniffByDefault;
         RetentionIndex = IndexOf(RetentionOptions, settings.RetentionDays, fallback: 1);
         SpeedSizeIndex = IndexOf(SizeOptions, settings.SpeedTestDownloadMb, fallback: 1);
+        SpeedLimitIndex = IndexOf(LimitOptions, settings.SpeedTestDailyLimit, fallback: 1);
         ThemeIndex = settings.Theme switch
         {
             "Light" => 1,
@@ -63,6 +65,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty] public partial int SpeedSizeIndex { get; set; }
 
+    [ObservableProperty] public partial int SpeedLimitIndex { get; set; }
+
     [ObservableProperty] public partial int ThemeIndex { get; set; }
 
     [ObservableProperty] public partial int LanguageIndex { get; set; }
@@ -92,6 +96,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         => Save(s => s.RetentionDays = RetentionOptions[Math.Clamp(value, 0, RetentionOptions.Length - 1)]);
     partial void OnSpeedSizeIndexChanged(int value)
         => Save(s => s.SpeedTestDownloadMb = SizeOptions[Math.Clamp(value, 0, SizeOptions.Length - 1)]);
+    partial void OnSpeedLimitIndexChanged(int value)
+        => Save(s => s.SpeedTestDailyLimit = LimitOptions[Math.Clamp(value, 0, LimitOptions.Length - 1)]);
 
     partial void OnThemeIndexChanged(int value)
     {

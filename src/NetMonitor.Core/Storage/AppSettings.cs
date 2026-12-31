@@ -26,6 +26,18 @@ public sealed class AppSettings
     /// </summary>
     public string Language { get; set; } = "System";
 
+    /// <summary>Measured speed tests allowed per calendar day; anything below 1 counts as 1.</summary>
+    public int SpeedTestDailyLimit { get; set; } = SpeedQuota.DefaultDailyLimit;
+
+    /// <summary>Local day ("yyyy-MM-dd") the speed-test counter belongs to.</summary>
+    public string SpeedQuotaDate { get; set; } = string.Empty;
+
+    /// <summary>Measured speed tests recorded on <see cref="SpeedQuotaDate"/>.</summary>
+    public int SpeedQuotaUsed { get; set; }
+
+    /// <summary>Unix seconds of the last speed test, which arms the cooldown.</summary>
+    public long SpeedLastRunEpoch { get; set; }
+
     public static string DefaultPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "NetMonitor", "settings.json");

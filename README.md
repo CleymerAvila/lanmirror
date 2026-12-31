@@ -33,12 +33,18 @@ license** — all rights reserved.
 - **History** — SQLite-backed known devices, online/offline events, traffic
   samples, sniffed activity and speed-test results, with range filter and CSV
   export (one file per table).
-- **Speed test** — ping + download + upload against `speed.cloudflare.com`;
-  results are stored and listed.
+- **Speed test** — ping + download + upload against public backends:
+  `speed.cloudflare.com` first, M-Lab's ndt7 servers as an automatic fallback
+  (the page names whichever one answered). The payload adapts to the link (a
+  5 MB probe first, the full size only when it fits the deadline), failures
+  report their real cause — timeout, HTTP 403/429, no connection — instead of a
+  bare "failed", runs that measured nothing are not stored, and every run is
+  capped (10/day by default plus a 30 s cooldown, both configurable) so the
+  client never earns a rate limit.
 - **Settings** — theme (follow Windows / light / dark, applied instantly and
   remembered), language (System / English / Español, restart to apply),
-  auto-scan, sniff-by-default, history retention, speed-test payload size,
-  Npcap availability check, database/settings paths.
+  auto-scan, sniff-by-default, history retention, speed-test payload size and
+  daily cap, Npcap availability check, database/settings paths.
 
 ## Honest limitations (by design)
 
@@ -68,7 +74,7 @@ The only outbound requests are:
 | Request | To | Why |
 |---|---|---|
 | Public IP check | `api.ipify.org` | shows your public address (IP only — no geo or ISP data is requested) |
-| Speed test | `speed.cloudflare.com` | download/upload measurement, only when you press Run |
+| Speed test | `speed.cloudflare.com`, falling back to M-Lab ndt7 (`locate.measurementlab.net`, then the nearest server) | download/upload measurement, only when you press Run |
 | LAN traffic | your router and local devices | SSDP/DNS/LLMNR/mDNS naming, ARP/ping discovery |
 
 There is no telemetry, no analytics and no account. Everything else stays on
@@ -169,9 +175,9 @@ powershell -ExecutionPolicy Bypass -File tools\make-package.ps1 -CreateTestCert 
 
 Output:
 
-- `build\msix\NetMonitor.App_1.0.1.0_x64.msix` / `..._arm64.msix` — per-arch
+- `build\msix\NetMonitor.App_1.0.2.0_x64.msix` / `..._arm64.msix` — per-arch
   packages, signed with the local test certificate;
-- `build\bundle\NetMonitor.App_1.0.1.0_x64_arm64.msixbundle` — multi-arch
+- `build\bundle\NetMonitor.App_1.0.2.0_x64_arm64.msixbundle` — multi-arch
   bundle (the upload artifact for Partner Center).
 
 The first run creates a self-signed test certificate (`CN=LANMirror Test`) in

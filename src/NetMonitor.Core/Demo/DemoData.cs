@@ -136,7 +136,11 @@ public static class DemoData
 
     /// <summary>Canned speed-test result: a plausible home broadband line.</summary>
     public static SpeedTestResult SpeedResult { get; } = new(
-        DownMbps: 486.2, UpMbps: 41.3, PingMs: 9.8, JitterMs: 1.3, LossPercent: 0);
+        DownMbps: 486.2, UpMbps: 41.3, PingMs: 9.8, JitterMs: 1.3, LossPercent: 0)
+    {
+        DownProvider = SpeedProvider.Cloudflare,
+        UpProvider = SpeedProvider.Cloudflare,
+    };
 
     /// <summary>
     /// Walks the UI through a short fake run (progress reports included), then

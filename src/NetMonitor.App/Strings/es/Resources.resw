@@ -131,7 +131,7 @@
 
   <!-- Página Prueba de velocidad -->
   <data name="SpdTitle.Text" xml:space="preserve"><value>Prueba de velocidad</value></data>
-  <data name="SpdSubtitle.Text" xml:space="preserve"><value>Ping, descarga y subida contra speed.cloudflare.com</value></data>
+  <data name="SpdSubtitle.Text" xml:space="preserve"><value>Ping, descarga y subida contra servidores públicos</value></data>
   <data name="SpdRun.Text" xml:space="preserve"><value>Iniciar prueba</value></data>
   <data name="SpdCancel.Content" xml:space="preserve"><value>Cancelar</value></data>
   <data name="SpdDownload.Text" xml:space="preserve"><value>DESCARGA</value></data>
@@ -155,6 +155,21 @@
   <data name="SpeedFailLabel" xml:space="preserve"><value>falló</value></data>
   <data name="SpeedPhaseDownload" xml:space="preserve"><value>descarga</value></data>
   <data name="SpeedPhaseUpload" xml:space="preserve"><value>subida</value></data>
+  <data name="SpeedPartial" xml:space="preserve"><value>Listo; una fase falló.</value></data>
+  <data name="SpeedPhaseFailedFmt" xml:space="preserve"><value>{0} falló: {1}</value></data>
+  <data name="SpeedErrTimeout" xml:space="preserve"><value>se agotó el tiempo</value></data>
+  <data name="SpeedErrBlocked" xml:space="preserve"><value>bloqueado por el servidor (HTTP {0})</value></data>
+  <data name="SpeedErrRateLimited" xml:space="preserve"><value>el servidor limitó las peticiones (HTTP 429)</value></data>
+  <data name="SpeedErrPayload" xml:space="preserve"><value>payload rechazado (HTTP {0})</value></data>
+  <data name="SpeedErrServer" xml:space="preserve"><value>error del servidor (HTTP {0})</value></data>
+  <data name="SpeedErrNetwork" xml:space="preserve"><value>sin conexión con el servidor</value></data>
+  <data name="SpeedErrUnknown" xml:space="preserve"><value>error desconocido</value></data>
+
+  <!-- Límite de la prueba de velocidad -->
+  <data name="SpdQuotaFmt" xml:space="preserve"><value>Quedan {0} de {1} pruebas de velocidad hoy</value></data>
+  <data name="SpdQuotaNone" xml:space="preserve"><value>Límite diario de pruebas alcanzado; se reinicia a medianoche.</value></data>
+  <data name="SpdCooldownFmt" xml:space="preserve"><value>Siguiente prueba en {0} s</value></data>
+  <data name="SpdProviderFmt" xml:space="preserve"><value>Proveedor: {0}</value></data>
 
   <!-- Página Configuración -->
   <data name="SetTitle.Text" xml:space="preserve"><value>Configuración</value></data>
@@ -181,6 +196,11 @@
   <data name="SetDays365.Content" xml:space="preserve"><value>365 días</value></data>
   <data name="SetPruneNow.Content" xml:space="preserve"><value>Limpiar ahora</value></data>
   <data name="SetPayload.Text" xml:space="preserve"><value>Tamaño de la prueba</value></data>
+  <data name="SetDailyLimit.Text" xml:space="preserve"><value>Pruebas por día</value></data>
+  <data name="SetLimit5.Content" xml:space="preserve"><value>5</value></data>
+  <data name="SetLimit10.Content" xml:space="preserve"><value>10</value></data>
+  <data name="SetLimit20.Content" xml:space="preserve"><value>20</value></data>
+  <data name="SetLimit50.Content" xml:space="preserve"><value>50</value></data>
   <data name="SetPacketCapture.Text" xml:space="preserve"><value>CAPTURA DE PAQUETES (NPCAP)</value></data>
   <data name="SetCheckCapture.Content" xml:space="preserve"><value>Comprobar captura</value></data>
   <data name="SetSniffNote.Text" xml:space="preserve"><value>La captura solo observa tráfico de difusión/multidifusión y el tráfico de/hacia este PC; no puede medir el ancho de banda total de otros dispositivos en una red conmutada.</value></data>

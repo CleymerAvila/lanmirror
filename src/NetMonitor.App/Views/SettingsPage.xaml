@@ -83,6 +83,16 @@
                         </ComboBox>
                     </StackPanel>
 
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <TextBlock x:Uid="SetDailyLimit" VerticalAlignment="Center" Opacity="0.85" />
+                        <ComboBox SelectedIndex="{Binding SpeedLimitIndex, Mode=TwoWay}" Width="200">
+                            <ComboBoxItem x:Uid="SetLimit5" />
+                            <ComboBoxItem x:Uid="SetLimit10" />
+                            <ComboBoxItem x:Uid="SetLimit20" />
+                            <ComboBoxItem x:Uid="SetLimit50" />
+                        </ComboBox>
+                    </StackPanel>
+
                     <TextBlock FontSize="12" Opacity="0.7" Text="{Binding StatusText}" />
                 </StackPanel>
             </Border>

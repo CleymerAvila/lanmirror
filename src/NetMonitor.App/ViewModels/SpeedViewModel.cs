@@ -78,6 +78,15 @@ public sealed partial class SpeedViewModel : ObservableObject
     /// <summary>Recomputes the quota line after a run or a settings change.</summary>
     public void RefreshQuota()
     {
+        if (DemoMode.Enabled)
+        {
+            // Store captures must not carry this machine's real counters or a
+            // leftover cooldown, so demo mode always shows a fixed line.
+            QuotaText = L.Format("SpdQuotaFmt", 7, 10);
+            _quotaTimer.Stop();
+            return;
+        }
+
         var settings = App.Settings;
         var limit = Math.Max(1, settings.SpeedTestDailyLimit);
         var now = DateTimeOffset.Now;
